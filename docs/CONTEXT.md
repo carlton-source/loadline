@@ -17,3 +17,5 @@ Checked facts about dependencies. Read before touching an integration.
 - An ERC-7984 transfer sends everything or an encrypted zero; it does not revert on a short balance.
 - After `vm.expectRevert()`, a view call in the arguments counts as the next call.
 - The first encryption is slow. Load the keys before the user needs them.
+- The Zama config is written to storage by the constructor, so placing only the runtime code in a call override makes every encrypted input revert. Simulate the deployment too (`eth_simulateV1`, which the public BSC testnet node supports).
+- The run needs about 0.001 tBNB at 0.1 gwei. Faucets checked 2026-12-22: BNB Chain, QuickNode, Chainstack and Tatum all want a mainnet balance. The BNB Chain Telegram bot and GHOST don't, but both had reached their daily limit.
