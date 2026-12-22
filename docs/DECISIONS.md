@@ -16,3 +16,15 @@ Append-only. To change a decision, add a new entry that supersedes it.
 
 ## D-004 · Contracts install with npm, forge-std is a pinned submodule · 2026-12-22 · accepted
 **Why:** npm refuses packages fetched from git. A submodule pins the exact commit without loosening that.
+
+## D-005 · The page is a ship's side, and loans are its cargo · 2026-12-22 · accepted
+**Decision:** The signature is a ship seen from the side. The painted line is the limit, the water is the debt, each loan is a container drawn to scale, and a refused loan hangs above the line. The view switch shows what the borrower, each lender and the public can see.
+**Alternatives rendered:** loans as containers on a yellow quay; one lamp per lender on a dark deck. The chosen design takes the ship from the first option and the containers from the quay.
+**Type:** Big Shoulders for headlines, its stencil cut for anything painted on steel, Commissioner for text. All are OFL, self-hosted. Anton was rendered beside it; Big Shoulders won because the headline and the painted figures share one family.
+**Colour:** one dark theme. Yellow means "act here", red means "refused", teal is debt.
+**Privacy in the picture:** hidden loans are removed, never blurred, because a blurred container still shows its size. A lender's own loan stands on the keel, because its place in the stack would reveal the loans below it. The public view drops the scale, because a scale beside the line reveals the limit.
+**Exception to the design rules:** `load-scene.css` uses raw black and white alphas for light and shade. Every hue is still a token.
+
+## D-006 · The scene stays empty until a real run fills it · 2026-12-22 · accepted
+**Decision:** `src/data/run.json` is `null` until three loans have run on BSC testnet. Until then the page says there are no loans onchain.
+**Consequence:** the run's values are ours to publish, since we play every party. The page says so.

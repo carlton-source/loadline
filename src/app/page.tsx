@@ -1,16 +1,59 @@
-import { Signature } from "@/components/signature";
+import { LoadScene } from "@/components/load-scene";
+import { Mark } from "@/components/mark";
+import { run } from "@/lib/run";
 import site from "@/lib/site.json";
 
-// PLACEHOLDER LAYOUT. A centred headline, lede and card is a scaffold to prove the floor, not a
-// design: replace the composition in the direction step (DESIGN-RULES.md section 6). Keep what
-// matters: the thesis as the h1, and the signature component's last state in the first HTML.
-// Its source is re-read about once a minute (see readLastState).
 export default function Home() {
   return (
-    <main className="mx-auto max-w-page px-4 py-12 sm:px-8 sm:py-20">
-      <h1 className="text-display font-semibold tracking-tight text-balance">{site.thesis}</h1>
-      <p className="mt-6 max-w-[65ch] text-lede text-pretty text-text-muted">{site.lede}</p>
-      <Signature />
+    <main>
+      <div className="stage">
+        <header className="flex items-center gap-2 px-(--gutter) pt-3 pb-2 sm:gap-4 lg:pt-5 lg:pb-3">
+          <p className="mr-auto flex min-h-11 items-center gap-2 font-stencil text-[1.5rem] leading-none uppercase sm:text-[1.75rem]">
+            <Mark className="size-7" />
+            {site.name}
+          </p>
+          <a className="btn btn-secondary max-lg:hidden" href="#lender">
+            Fund a request
+          </a>
+          <a className="btn btn-primary" href="#borrower">
+            Open a debt line
+          </a>
+        </header>
+        <h1 className="headline px-(--gutter) pt-1 lg:pt-3">{site.thesis}</h1>
+        <LoadScene run={run} />
+      </div>
+
+      <div className="grid gap-10 border-t border-divider px-(--gutter) py-14 lg:grid-cols-3 lg:gap-6 lg:py-20">
+        <section id="borrower" className="path">
+          <h2>Borrower</h2>
+          <ol>
+            <li>Open a debt line with an encrypted limit.</li>
+            <li>Ask a lender for a loan.</li>
+            <li>Repay the lender. Your line frees up again.</li>
+          </ol>
+        </section>
+        <section id="lender" className="path">
+          <h2>Lender</h2>
+          <ol>
+            <li>Open the request a borrower sent you.</li>
+            <li>Check the loan and the limit. Only you and the borrower can read the loan.</li>
+            <li>Fund it. If it would pass the limit, it pays out 0.</li>
+          </ol>
+        </section>
+        <section id="public" className="path">
+          <h2>Public</h2>
+          <ul>
+            <li>Hidden: every amount, every limit, and whether a loan was refused.</li>
+            <li>Visible: wallet addresses, times, due dates and contract events.</li>
+          </ul>
+        </section>
+        {!run && (
+          <p className="max-w-[65ch] text-text-muted lg:col-span-3">
+            Where this stands: the contract is written and tested locally. It isn&rsquo;t deployed yet, so you can&rsquo;t open a
+            line from this page today. It has not been audited.
+          </p>
+        )}
+      </div>
     </main>
   );
 }

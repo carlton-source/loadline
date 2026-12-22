@@ -25,6 +25,13 @@ The contract is written and tested locally. It is not deployed yet, and it has n
 - One address has one line. A borrower could still use a second address.
 - A refused lender learns that the room left was less than the amount owed.
 
+## Run the site
+
+```bash
+pnpm install
+pnpm dev
+```
+
 ## Run the checks
 
 ```bash
