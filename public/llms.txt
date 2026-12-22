@@ -1,0 +1,9 @@
+# Loadline
+
+> Lenders share one debt limit without showing each other a single loan.
+
+Replace this with two sentences on how it works, in the words of the product itself: what happens, and what checks it. AI screens and link previews read this before anything else.
+
+## Proof
+
+- Replace with links an AI screen can follow: the live app, the demo video and its transcript, the contracts or eval, and a guide per feature.
