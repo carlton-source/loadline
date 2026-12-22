@@ -1,0 +1,17 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+libs = ["lib", "node_modules"]
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+
+[lint]
+# Due dates are days away, so a validator's few seconds of drift do not matter. The token is fixed at
+# deployment, and events carry no amounts.
+exclude_lints = ["block-timestamp", "reentrancy-events"]
+
+[fmt]
+line_length = 120

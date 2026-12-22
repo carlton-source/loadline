@@ -50,3 +50,10 @@ CLAUDE.local.md
 *.pem
 *.key
 .DS_Store
+
+# Contracts
+/contracts/node_modules/
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/
+.playwright-mcp/

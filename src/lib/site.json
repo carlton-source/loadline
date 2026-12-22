@@ -1,6 +1,6 @@
 {
   "name": "Loadline",
   "thesis": "Lenders share one debt limit without showing each other a single loan.",
-  "lede": "Replace this with two sentences on how it works, in the words of the product itself: what happens, and what checks it. AI screens and link previews read this before anything else.",
+  "lede": "A borrower sets one encrypted debt limit. Each lender's loan is added to an encrypted total onchain, and a loan that would pass the limit pays out zero. Lenders see their own loan and the limit, never the total or each other.",
   "themeColor": "#16171a"
 }
