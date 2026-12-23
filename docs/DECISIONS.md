@@ -47,3 +47,13 @@ Append-only. To change a decision, add a new entry that supersedes it.
 ## D-010 · The app reads contract state, never event logs · 2026-12-23 · accepted
 **Decision:** loans, limits and outcomes come from contract calls. Receipts and the names people give lenders are kept in their own browser.
 **Consequence:** someone opening the app on a second device sees every loan, but not the links to its transactions.
+
+## D-011 · Solid figures, sentence case, and the stencil only in the name · 2026-12-23 · accepted
+**Supersedes:** the type part of D-005. The families don't change: Big Shoulders for headlines and figures, Commissioner for everything you read. Both are OFL and self-hosted.
+**Why:** the stencil cut puts breaks in the 4 and the 0, so amounts such as 10,400 were harder to read. Capitals made the headline read like a poster. In a money product the figures come first.
+**Alternatives rendered:** the stencil kept on the limit only; Sofia Sans Condensed; Archivo, slightly condensed. Neither other family was clearer than our own solid cut, and both lost the look.
+
+## D-012 · Say who is hurt, and what is missing · 2026-12-23 · accepted
+**Decision:** the landing page and README open the problem with a public case, worded as allegations and pleas, and a docs page lists the limits and what is left before mainnet.
+**Not doing:** identity checks, collateral checks or a bridge in the contract. The first is on the path to mainnet; the others are different products.
+**Check before publishing:** the founder's trial may start in January 2027, which would change the wording.

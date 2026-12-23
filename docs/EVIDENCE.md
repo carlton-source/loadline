@@ -6,6 +6,9 @@
 | C-1 | Lenders share one debt limit without showing each other a single loan. | E-001, E-009 | verified on BSC testnet, with test dollars and us playing every party. Who asked whom, and when, is public | 2026-12-23 |
 | C-2 | A refusal looks the same as an approval from outside. | E-001, E-009 | verified for one pair on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
 | C-3 | Anyone can try the whole thing from the site, with their own wallet or without one. | E-010, E-011 | verified on the live site while the sponsor wallet has test BNB. The wallet was a simulated one, not a real extension | 2026-12-23 |
+| C-4 | Tricolor allegedly pledged about $2.2 billion of collateral and had about $1.4 billion; its former operating chief pleaded guilty and its founder pleaded not guilty. | E-015 | verified from the prosecutors' release and Bloomberg's report. The founder's trial is pending: check again before publishing | 2026-12-23 |
+| C-5 | The contract needs no code change for BNB Smart Chain mainnet, and Zama's contracts are live there. | E-016 | verified by reading the installed source and the chain. Loadline has not been deployed there | 2026-12-23 |
+| C-6 | Funding a loan uses about 8% of the encrypted computation Zama allows in one transaction. | E-004 | verified locally: 1,668,096 of 20,000,000 | 2026-12-23 |
 
 ## Proofs
 | # | Date | What | Proof |
@@ -24,3 +27,5 @@
 | E-012 | 2026-12-23 | Repay part of a loan, lower the limit, refresh it as a lender, write off, withdraw and decline, each a real transaction on BSC testnet | Browser script against a local production build |
 | E-013 | 2026-12-23 | The app opens a line when the encryption code arrives 15 s late, and when its first download is dropped. Four requests for test money at the same moment all succeed | Browser scripts against a local production build |
 | E-014 | 2026-12-23 | axe finds no violations on the borrower, lender and public screens at 320, 768, 1024 and 1920 px, and nothing scrolls sideways. It does flag two faults added on purpose | Browser script against a local production build |
+| E-015 | 2026-12-23 | Tricolor: figures in the [prosecutors' release](https://fdicoig.gov/news/investigations-press-releases/ceo-cfo-coo-charged-connection-billion-dollar-collapse-tricolor) of 17 December 2025; the operating chief's plea of 24 June 2026 in [Transport Topics](https://www.ttnews.com/articles/ex-tricolor-coo-pleads-guilty). A judge moved the founder's trial to 25 January 2027 | Read from the sources |
+| E-016 | 2026-12-23 | `ZamaMultiChainConfig` in `@fhevm/solidity` 0.14.9 handles chain 56, its addresses match [Zama's list](https://docs.zama.org/protocol/addresses/mainnet/core.md), and each of the four has code on BNB Smart Chain. Zama's token list has none on that chain | `eth_getCode` and the installed source |
