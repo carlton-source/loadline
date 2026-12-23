@@ -18,7 +18,7 @@ Loadline adds up every lender's loan without decrypting any of them, and checks 
 
 ## Status
 
-The contract runs on BSC testnet: [`0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`](https://testnet.bscscan.com/address/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610). It uses test dollars and has not been audited. Every action in it works from the site, with your own wallet or without one.
+The contract runs on BSC testnet: [`0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`](https://testnet.bscscan.com/address/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610). Its source is public, and [Sourcify confirms](https://repo.sourcify.dev/97/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610) it is exactly what is deployed. It uses test dollars and has not been audited. Every action in it works from the site, with your own wallet or without one.
 
 ## Try it
 

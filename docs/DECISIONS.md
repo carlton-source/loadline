@@ -57,3 +57,7 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Decision:** the landing page and README open the problem with a public case, worded as allegations and pleas, and a docs page lists the limits and what is left before mainnet.
 **Not doing:** identity checks, collateral checks or a bridge in the contract. The first is on the path to mainnet; the others are different products.
 **Check before publishing:** the founder's trial may start in January 2027, which would change the wording.
+
+## D-013 · The contract source is public · 2026-12-23 · accepted
+**Decision:** published through Sourcify now, not in the last week, so anyone can check that the code matches the deployment.
+**Scope:** lender interviews, identity checks and the mainnet work stay on the path to mainnet. They are not part of this hackathon entry.

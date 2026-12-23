@@ -161,7 +161,12 @@ export default function Docs() {
               <a className="link break-all" href={`${explorer}/address/${run.contract}`}>
                 {run.contract}
               </a>
-              . It has no owner and no upgrade switch, so nobody can change the rules, us included.
+              . You can{" "}
+              <a className="link" href={`https://repo.sourcify.dev/97/${run.contract}`}>
+                read its source
+              </a>
+              , which Sourcify confirms is exactly what is deployed. It has no owner and no upgrade switch, so nobody can change the rules, us
+              included.
             </p>
           )}
           <dl className="calls">
