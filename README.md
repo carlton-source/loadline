@@ -18,7 +18,7 @@ Loadline adds up every lender's loan without decrypting any of them, and checks 
 
 ## Status
 
-The contract runs on BSC testnet: [`0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`](https://testnet.bscscan.com/address/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610). Its source is public, and [Sourcify confirms](https://repo.sourcify.dev/97/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610) it is exactly what is deployed. It uses test dollars and has not been audited. Every action in it works from the site in a practice run, which needs no wallet. MetaMask refuses transactions from addresses like ours that its scanner hasn't cleared, so to use your own MetaMask, [run the site on your computer](#run-the-site).
+The contract runs on BSC testnet: [`0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`](https://testnet.bscscan.com/address/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610). Its source is public, and [Sourcify confirms](https://repo.sourcify.dev/97/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610) it is exactly what is deployed. It uses test dollars and has not been audited. Every action in it works from the site in a practice run, which needs no wallet. The Rabby wallet works there too. MetaMask refuses transactions from `vercel.app` addresses its scanner hasn't cleared, so to use MetaMask, [run the site on your computer](#run-the-site).
 
 ## Try it
 

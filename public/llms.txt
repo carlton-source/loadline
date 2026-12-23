@@ -4,7 +4,7 @@
 
 A borrower sets one encrypted debt limit. Each lender's loan is added to an encrypted total onchain, and a loan that would go over the limit pays out zero. Lenders see their own loan and the limit, never the total or each other.
 
-Status: the contract runs on BSC testnet at 0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610, with test dollars. In a real run, two loans of 20,000 and 18,000 were funded against a limit of 50,000, and a third of 18,000 paid out zero. We played every party. Anyone can open a line, ask lenders, fund, repay and write off loans on the site at /borrow and /lend, in a practice run that needs no wallet. MetaMask works when the site runs locally; on vercel.app addresses its scanner hasn't cleared, it refuses transactions. The contract has not been audited.
+Status: the contract runs on BSC testnet at 0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610, with test dollars. In a real run, two loans of 20,000 and 18,000 were funded against a limit of 50,000, and a third of 18,000 paid out zero. We played every party. Anyone can open a line, ask lenders, fund, repay and write off loans on the site at /borrow and /lend, in a practice run that needs no wallet, or with the Rabby wallet. MetaMask works when the site runs locally; on vercel.app addresses its scanner hasn't cleared, it refuses transactions. The contract has not been audited.
 
 Why: rival lenders don't show each other their books, so a borrower can promise the same thing to several of them. Loadline adds up every lender's loan without decrypting any of them, and checks the limit before the money moves. It limits debt taken through Loadline. It doesn't check collateral.
 

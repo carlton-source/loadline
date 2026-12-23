@@ -73,4 +73,4 @@ Append-only. To change a decision, add a new entry that supersedes it.
 ## D-016 · No domain of our own · 2026-12-23 · accepted
 **Decision:** the site stays on its `vercel.app` address. MetaMask refuses transactions there until its scanner clears it.
 **Why:** the domain would be bought for this one case. The practice run does everything without a wallet, and MetaMask works on a local copy.
-**Consequence:** the README and claims table say so. The video's wallet steps are filmed on a local build against the real test network, and labelled.
+**Consequence:** the README and claims table say so. The video is filmed on the live site with Rabby, which works there.

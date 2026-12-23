@@ -32,3 +32,4 @@ Checked facts about dependencies. Read before touching an integration.
 - MetaMask gives addresses in lower case; contract reads come back in mixed case. Compare them in one form (`getAddress`), or a wallet's own loans never appear.
 - Left to itself, MetaMask offers about ten times this network's gas price, enough to warn that a small balance won't cover it. Name the fee in the transaction.
 - Chrome no longer loads unpacked extensions from the command line. Chrome for Testing does.
+- Rabby reports an unknown network as error -32603, not 4902, and says so only in the message. It connects and sends from `vercel.app` addresses, with a notice that the site is new.
