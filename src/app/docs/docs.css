@@ -1,0 +1,177 @@
+/* A page to read: one column of text, one list of places to jump to. */
+.docs {
+  display: grid;
+  padding: 0 var(--gutter) 5rem;
+
+  @media (width >= 60rem) {
+    grid-template-columns: 14rem minmax(0, 46rem) 1fr;
+    column-gap: 5rem;
+  }
+
+  main {
+    min-width: 0;
+  }
+  section {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    scroll-margin-top: 1.5rem;
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+    font: 900 var(--text-h2) / 1.05 var(--font-display);
+  }
+  h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  :is(p, main ul, ol) {
+    max-width: 65ch;
+  }
+  section > * + p {
+    margin-top: 1rem;
+  }
+  :is(main ul, ol) {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  main ol {
+    list-style: decimal;
+  }
+  li::marker {
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+}
+.docs-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  padding-block: 0.75rem;
+  margin-bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+}
+.docs-lede {
+  margin-top: 1rem;
+  font-size: var(--text-lede);
+  line-height: var(--text-lede--line-height);
+}
+.docs-nav {
+  margin-bottom: 1.5rem;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-text-muted);
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+  @media (width >= 60rem) {
+    ul {
+      position: sticky;
+      top: 1.5rem;
+      display: grid;
+    }
+  }
+}
+
+/* On a phone each value is a small list; from a tablet up it is a table. */
+.reads {
+  width: 100%;
+  margin-top: 1.25rem;
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :is(tr, th, td) {
+    display: block;
+    text-align: start;
+  }
+  tr {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--color-divider);
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+  }
+  td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+  td[data-no] {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+  @media (width >= 45rem) {
+    border-collapse: collapse;
+
+    thead {
+      position: static;
+      display: table-header-group;
+      clip-path: none;
+    }
+    tr {
+      display: table-row;
+    }
+    :is(th, td) {
+      display: table-cell;
+      padding: 0.75rem 1rem 0.75rem 0;
+      vertical-align: top;
+    }
+    thead th {
+      color: var(--color-text-muted);
+      font-weight: 500;
+      font-size: var(--text-small);
+    }
+    td::before {
+      content: none;
+    }
+  }
+}
+.calls {
+  margin-top: 1.25rem;
+
+  > div {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--color-divider);
+  }
+  dt {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 700;
+
+    span {
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+  }
+  code {
+    font-size: 0.9375rem;
+  }
+  @media (width >= 45rem) {
+    > div {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1.5rem;
+    }
+  }
+}

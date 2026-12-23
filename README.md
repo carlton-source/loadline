@@ -6,7 +6,15 @@ A borrower sets one encrypted debt limit. Each loan is added to an encrypted tot
 
 Built on the Zama Protocol for BNB Smart Chain testnet.
 
-**Live:** [loadline-alpha.vercel.app](https://loadline-alpha.vercel.app)
+**Live:** [loadline-alpha.vercel.app](https://loadline-alpha.vercel.app) · **Docs:** [how it works](https://loadline-alpha.vercel.app/docs)
+
+## Why
+
+Rival lenders don't show each other their books, so each one relies on what the borrower tells it. That lets a borrower promise the same thing to several of them.
+
+The car lender Tricolor collapsed in 2025. A [US indictment](https://fdicoig.gov/news/investigations-press-releases/ceo-cfo-coo-charged-connection-billion-dollar-collapse-tricolor) alleges it pledged about $2.2 billion of collateral to lenders and investors, and had about $1.4 billion. Its former operating chief [pleaded guilty to fraud](https://www.ttnews.com/articles/ex-tricolor-coo-pleads-guilty) in June 2026. Its founder has pleaded not guilty.
+
+Loadline adds up every lender's loan without decrypting any of them, and checks the limit before the money moves. Rival lenders can hold a borrower to one limit, and none of them opens its books.
 
 ## Status
 
@@ -45,8 +53,26 @@ Each lender decrypted their own loan and the limit. The script then asked Zama f
 ## Limits
 
 - It counts only loans made through this contract.
+- It limits debt. It doesn't check collateral.
 - One address has one line. A borrower could still use a second address.
 - A refused lender learns that the room left was less than the amount owed.
+- Turning ordinary test dollars into encrypted ones is public, amount included.
+- We haven't interviewed any lenders yet.
+
+## Path to mainnet
+
+Ready:
+
+- The contract picks Zama's addresses by network, BNB Smart Chain mainnet included, so it needs no code change. We checked that contracts are live at [those addresses](https://docs.zama.org/protocol/addresses/mainnet/core.md). We haven't deployed ours there.
+- Funding a loan uses about 8% of the encrypted computation Zama allows in one transaction.
+
+Still needed, in order:
+
+1. Talk to credit desks, and run a testnet pilot with one borrower and its real lenders.
+2. Tie each line to a verified company, so a second address stops being a way around the limit.
+3. An independent audit of the contract.
+4. A confidential dollar on BNB Smart Chain. Zama's [list of mainnet tokens](https://docs.zama.org/protocol/addresses/mainnet/apps.md) had none there on 23 December 2026. Loadline works with any ERC-7984 token.
+5. A BNB Smart Chain mainnet setting in Zama's browser library. Version 3.10.0 has none.
 
 ## Run the site
 
