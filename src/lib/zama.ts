@@ -7,6 +7,7 @@ import { LOADLINE, pub, RPC } from "./chain";
 import { toUnits, toUsd } from "./money";
 import type { Party } from "./session";
 import { forgetKey, loadKey } from "./zama-key";
+import { prepareWorker, workerSource } from "./zama-worker";
 
 // Everything that touches Zama's SDK. It is loaded on demand: the encryption code and its keys
 // weigh several megabytes, and a visitor who only reads the page shouldn't pay for them.
@@ -18,12 +19,14 @@ async function build(party: Party, encrypts: boolean) {
   const [{ ZamaSDK }, { web }, { createConfig }, { bscTestnet }] = await Promise.all([
     import("@zama-fhe/sdk"), import("@zama-fhe/sdk/web"), import("@zama-fhe/sdk/viem"), import("@zama-fhe/sdk/chains"),
   ]);
+  // Asked for together, so neither waits for the other. No fallback to the page: we try again instead.
+  const [fheEncryptionKey, offloadWorker] = encrypts ? await Promise.all([loadKey(bscTestnet.relayerUrl, bscTestnet.id), workerSource()]) : [];
   return new ZamaSDK(
     createConfig({
       chains: [{ ...bscTestnet, network: RPC }],
       publicClient: pub,
       walletClient: party.wallet,
-      relayers: { [bscTestnet.id]: web(encrypts ? { fheEncryptionKey: await loadKey(bscTestnet.relayerUrl, bscTestnet.id) } : {}) },
+      relayers: { [bscTestnet.id]: web(encrypts ? { fheEncryptionKey, offloadWorker, offloadEncrypt: true } : {}) },
       // Practice runs switch between four wallets, so permissions outlive a switch.
       clearCredentialsOnWalletChange: false,
       telemetry: "off",
@@ -42,8 +45,11 @@ function once(map: typeof readers, party: Party, encrypts: boolean) {
 const reader = (party: Party) => once(readers, party, false);
 const writer = (party: Party) => once(writers, party, true);
 
-/** Starts on the key files before there is even a wallet to use them. */
-export const fetchKey = () => void import("@zama-fhe/sdk/chains").then(({ bscTestnet }) => loadKey(bscTestnet.relayerUrl, bscTestnet.id)).catch(() => undefined);
+/** Starts on the encryption code and the key files before there is even a wallet to use them. */
+export function fetchTools() {
+  prepareWorker().catch(() => undefined);
+  import("@zama-fhe/sdk/chains").then(({ bscTestnet }) => loadKey(bscTestnet.relayerUrl, bscTestnet.id)).catch(() => undefined);
+}
 
 /** Fetches the encryption code and keys while the person is still reading the form. */
 export const warmUp = (party: Party) => void writer(party).catch(() => undefined);
@@ -51,21 +57,36 @@ export const warmUp = (party: Party) => void writer(party).catch(() => undefined
 const damagedKey = (error: unknown): boolean =>
   error instanceof Error && (`${error.name} ${error.message}`.includes("KeyVerification") || damagedKey(error.cause));
 
+/** Proving an amount takes seconds. Two minutes without an answer means it isn't coming. */
+class Stalled extends Error {
+  name = "EncryptionFailed";
+}
+const within = <T>(work: Promise<T>, ms: number) => {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new Stalled("Encryption took too long.")), ms)));
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+};
+
 /** Encrypts amounts that travel in one call. They share a proof, so they are encrypted together. */
 export async function encrypt(party: Party, amounts: number[]) {
   for (let tries = 0; ; tries++) {
     const sdk = await writer(party);
     try {
-      return await sdk.encrypt({
-        values: amounts.map((usd) => ({ value: toUnits(usd), type: "euint64" as const })),
-        contractAddress: LOADLINE,
-        userAddress: party.address,
-      });
+      return await within(
+        sdk.encrypt({
+          values: amounts.map((usd) => ({ value: toUnits(usd), type: "euint64" as const })),
+          contractAddress: LOADLINE,
+          userAddress: party.address,
+        }),
+        120_000,
+      );
     } catch (error) {
-      if (tries === 2 || !damagedKey(error)) throw error;
+      const damaged = damagedKey(error);
+      const lost = error instanceof Stalled || (error as Error).name === "EncryptOffloadUnavailableError";
+      if (tries === 2 || !(damaged || lost)) throw error;
       sdk.dispose();
       writers.clear();
-      await forgetKey();
+      if (damaged) await forgetKey();
     }
   }
 }

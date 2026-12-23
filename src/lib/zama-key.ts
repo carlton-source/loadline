@@ -16,15 +16,17 @@ const PIECE = 512 * 1024;
 const AT_ONCE = 4;
 const TRIES = 6;
 
-// How much of the download is here, from 0 to 1. Null when nothing is being fetched.
-let share: number | null = null;
+// What is still on its way: the encryption code, and how much of the key is here, from 0 to 1.
+type Loading = { code: boolean; key: number | null };
+let state: Loading = { code: false, key: null };
+export const IDLE = state;
 const listeners = new Set<() => void>();
-const report = (next: number | null) => {
-  share = next;
+export const report = (change: Partial<Loading>) => {
+  state = { ...state, ...change };
   listeners.forEach((l) => l());
 };
-export const keyShare = () => share;
-export const onKeyShare = (listener: () => void) => {
+export const loadingState = () => state;
+export const onLoading = (listener: () => void) => {
   listeners.add(listener);
   return () => void listeners.delete(listener);
 };
@@ -93,7 +95,7 @@ export function loadKey(relayerUrl: string, chainId: number): Promise<Key> {
     let here = 0;
     const [publicKey, crsBytes] = await Promise.all([
       bytes(pub.urls[0], () => undefined),
-      bytes(crs.urls[0], (count, of) => report((here += count) / of)),
+      bytes(crs.urls[0], (count, of) => report({ key: (here += count) / of })),
     ]);
     return {
       publicKeyBytes: { id: pub.dataId, bytes: publicKey },
@@ -101,7 +103,7 @@ export function loadKey(relayerUrl: string, chainId: number): Promise<Key> {
       metadata: { relayerUrl, chainId },
     } as Key;
   })();
-  loading.catch(() => (loading = undefined)).finally(() => report(null));
+  loading.catch(() => (loading = undefined)).finally(() => report({ key: null }));
   return loading;
 }
 

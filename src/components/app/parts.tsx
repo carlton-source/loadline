@@ -3,7 +3,7 @@
 import { useId, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { explorer } from "@/lib/run";
 import type { Task } from "@/lib/task";
-import { keyShare, onKeyShare } from "@/lib/zama-key";
+import { IDLE, loadingState, onLoading } from "@/lib/zama-key";
 
 // The controls every screen shares. Drawn once, so things that look alike act alike.
 
@@ -68,7 +68,8 @@ export const Sealed = ({ children = "Decrypting" }: { children?: string }) => <s
 const STATE_WORD = { next: "to do", now: "in progress", done: "done", failed: "stopped" };
 
 export function Steps({ task }: { task: Task }) {
-  const share = useSyncExternalStore(onKeyShare, keyShare, () => null);
+  const loading = useSyncExternalStore(onLoading, loadingState, () => IDLE);
+  const fetching = loading.key !== null ? `the key, ${Math.round(loading.key * 100)}%` : loading.code ? "the encryption code" : null;
   return (
     <div role="status">
       {task.steps.length > 0 && (
@@ -79,8 +80,8 @@ export function Steps({ task }: { task: Task }) {
               <span>
                 {step.label}
                 <span className="sr-only">, {STATE_WORD[step.state]}</span>
-                {step.state === "now" && share !== null && step.label.startsWith("Encrypt") && (
-                  <small aria-hidden="true">Fetching the key, {Math.round(share * 100)}%. Only this once.</small>
+                {step.state === "now" && fetching && step.label.startsWith("Encrypt") && (
+                  <small aria-hidden="true">Fetching {fetching}. Only this once.</small>
                 )}
               </span>
               {step.hash && <TxLink hash={step.hash} />}

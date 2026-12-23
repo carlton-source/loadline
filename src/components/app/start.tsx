@@ -5,7 +5,7 @@ import { useState } from "react";
 import { explain } from "@/lib/errors";
 import { connect, startPractice, switchToTestnet, useWallets, type Party } from "@/lib/session";
 import { getGas, LOW_GAS } from "@/lib/gas";
-import { fetchKey } from "@/lib/zama";
+import { fetchTools } from "@/lib/zama";
 import { useQueryClient } from "@tanstack/react-query";
 import { refresh } from "@/lib/book";
 import { Icon, Waiting } from "./parts";
@@ -31,7 +31,7 @@ export function Start({ title, children }: { title: string; children: React.Reac
       <h1>{title}</h1>
       <p className="lead">{children}</p>
       <div className="stack">
-        <button type="button" className="btn btn-primary btn-wide" disabled={busy !== null} onClick={() => { fetchKey(); void go("practice", startPractice); }}>
+        <button type="button" className="btn btn-primary btn-wide" disabled={busy !== null} onClick={() => { fetchTools(); void go("practice", startPractice); }}>
           Start a practice run
         </button>
         {busy === "practice" ? (

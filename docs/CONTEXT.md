@@ -25,3 +25,5 @@ Checked facts about dependencies. Read before touching an integration.
 - After `refreshLimit`, Zama can take a few seconds to accept the new right to read. Ask again; the first answer can be a refusal.
 - One value a party can't read fails the whole decryption batch. Ask for the rest one by one.
 - A practice run uses about 0.001 tBNB of the sponsor's money. Each action costs about 0.00005 tBNB at 0.1 gwei.
+- The SDK gives its encryption worker (2.9 MB compressed) ten seconds to start, then encrypts on the page itself. On a slow connection that always happens. Start the worker first and pass it in with `offloadWorker`.
+- Two transactions sent at once from one wallet take the same nonce, and the second is refused as "replacement transaction underpriced". Queue them.
