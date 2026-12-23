@@ -12,7 +12,7 @@ Built on the Zama Protocol for BNB Smart Chain testnet.
 
 ## The judging criteria
 
-The questions are [Zama's](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain). Every claim here has a proof in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+The questions are [Zama's](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain). The tests and transactions behind these answers are in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 **Use case. "Does confidentiality unlock something that wasn't possible before? Would the application break if the data were public?"**
 Rival lenders can enforce one limit on a shared borrower without a middleman who sees every loan. If the amounts were public, each lender would be publishing its book to its rivals, which is the reason they don't share today. See [Why](#why).
@@ -39,14 +39,17 @@ Loadline adds up every lender's loan without decrypting any of them, and checks 
 
 ## How it works
 
-This is the core of [`fund()`](contracts/src/Loadline.sol#L132-L154), which a lender calls to pay out a loan. Every value in it is encrypted.
+This is the core of [`fund()`](contracts/src/Loadline.sol#L132-L154), which a lender calls to pay out a loan, with its lines wrapped to fit. Every amount in it is encrypted.
 
 ```solidity
 euint64 next = FHE.add(line.drawn, loan.owed);
-ebool fits = FHE.and(FHE.le(next, line.limit), FHE.ge(next, line.drawn)); // second: no overflow
+// Under the limit, and the sum didn't overflow.
+ebool fits = FHE.and(FHE.le(next, line.limit), FHE.ge(next, line.drawn));
 fits = FHE.and(fits, FHE.ge(loan.owed, loan.principal));
 
-euint64 sent = _move(loan.lender, loan.borrower, FHE.select(fits, loan.principal, FHE.asEuint64(0)));
+// The whole loan if it fits, zero if it doesn't.
+euint64 amount = FHE.select(fits, loan.principal, FHE.asEuint64(0));
+euint64 sent = _move(loan.lender, loan.borrower, amount);
 ```
 
 The contract never learns whether the loan fit. It sends an encrypted amount that is either the whole loan or zero, runs the same steps, and emits the same event. The money is a confidential ERC-7984 token, so the transfer hides the amount too.
