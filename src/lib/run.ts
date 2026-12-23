@@ -1,7 +1,7 @@
 import data from "@/data/run.json";
 
-/** One loan of the published run. Amounts are whole test dollars. */
-export type RunLoan = { id: number; owed: number; paid: number; tx: string };
+/** One loan of the published run. Amounts are whole test dollars; `tx` is the funding transaction. */
+export type RunLoan = { id: number; owed: number; paid: number; tx: string; gas: number };
 
 /**
  * A real run on BSC testnet. We play every party, so we can decrypt each value and publish it.
@@ -17,3 +17,5 @@ export type Run = {
 };
 
 export const run = data as Run | null;
+
+export const explorer = "https://testnet.bscscan.com";

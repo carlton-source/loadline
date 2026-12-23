@@ -1,0 +1,42 @@
+   7.7s  deploy Loadline  gas 1689300  0xa27a80ac30d0e58736373af3d46e782caa840c300c1ea8aaf99ae41033dfd6e2
+   7.7s  contract 0xb4513dbfd523c0d90711f676aaac1e5c5f4c965e   resume with --at 0xb4513dbfd523c0d90711f676aaac1e5c5f4c965e
+  13.9s  every party has gas
+  15.4s  lender 2 mints test dollars  gas 52587  0x2f54098872cbb3d752153d3823ab7e19d35ea3fdbe5f4e36495fcce71c7ceb7c
+  15.4s  lender 1 mints test dollars  gas 52587  0x94117c09da4d005e051da3cf1643581e0762fb5e5e3123ddabc1eb20f5e34c50
+  19.4s  lender 3 mints test dollars  gas 52587  0xc1af6c6ea72971836cbd63e8fa5b86906a62bfa104deda3c548d466bc38a56dd
+  19.6s  lender 2 approves  gas 46904  0xa65d7c1dcbd87fd53a5c392f5cc914931afa3cc1fd24b2076e9e10b19214c4c6
+  19.7s  lender 1 approves  gas 46904  0xba9b4a3bb1f0f46de87a9a53d81592c04d466b885987a6303dea9c207d331fd4
+  20.8s  lender 3 approves  gas 46904  0x95d3d4de7337ac4307cc2b23247896af1be0bf6c727df12be29de0e82c63bf88
+  24.8s  lender 1 encrypts the balance  gas 374973  0xfa4f062105dcdd7e8cbcc9737b0ebac2760b131972697995ae369bb70a22902d
+  25.0s  lender 2 encrypts the balance  gas 374969  0x51c0246310e61d023521b83f3fd31234b661a20edbc585b92a854ee25dbd2172
+  25.0s  lender 3 encrypts the balance  gas 374973  0xf2350d1c9dfe72c58d84ddd2f9b472fd00132f54e1341037e1ee3d40ac67521a
+  31.3s  lender 1 lets Loadline pay out  gas 51210  0x6423bfe1950b54fe2ba6a2196eceddd5e5965663f05706e02eb0e5e97fcc45bb
+  31.5s  lender 2 lets Loadline pay out  gas 51210  0x3e6b4ead552e305078d32aceea576f5c3b9cf44abfafa6993c5b312aa34a58b8
+  31.8s  lender 3 lets Loadline pay out  gas 51210  0xd7558983ecec809ea59dd2fe8bdb5ce9dc912a38901ddba7f99e811f6b8e5845
+  53.9s  borrower opens a line  gas 433825  0xd394bb0cc7cd814564c28d51145282ff6bda525ba6f494c465a4ed25862f3128
+  66.3s  borrower asks lender 1  gas 600142  0x6b98bb6f4962bb66f11c8f2708de8477b6c2c4a678732894c544ec8b3c6f078e
+  71.6s  lender 1 funds  gas 830324  0x3d71afbe2bf83bae3ce61a92bb8ad3c21382398e6d1f3f6df1a4cb962988ab91
+  78.2s  borrower asks lender 2  gas 583066  0x696b764ff66889a07b38657aaac60613466ffa90db6630059877b8c2e7fc5f84
+  79.5s  lender 2 funds  gas 804923  0xfe6ec1526a951ce924b706d7dad810132527adeb2be0492bfb2d2971a6ee2697
+  84.8s  borrower asks lender 3  gas 583054  0xc747c802a9d41fb703e831aac2ad02b9fa682c46433727402538334f38f311b9
+  87.5s  lender 3 funds  gas 804923  0x2fc17a138c985d3ae68b8a20ab779feac8183772053dd6557dab1f4ccdee65e7
+  95.2s  ok  borrower reads 38000 of 50000
+ 106.6s  ok  lender 1 reads their own loan, 20000
+ 110.6s  ok  lender 1 reads the limit
+ 111.2s  ok  lender 1 can't read the total
+ 112.3s  ok  lender 1 can't read lender 2's loan
+ 118.9s  ok  lender 1 paid out 20000 and has 5000 left
+ 135.8s  ok  lender 2 reads their own loan, 18000
+ 139.5s  ok  lender 2 reads the limit
+ 140.3s  ok  lender 2 can't read the total
+ 141.0s  ok  lender 2 can't read lender 3's loan
+ 144.5s  ok  lender 2 paid out 18000 and has 7000 left
+ 158.3s  ok  lender 3 reads their own loan, 18000
+ 163.9s  ok  lender 3 reads the limit
+ 165.0s  ok  lender 3 can't read the total
+ 166.0s  ok  lender 3 can't read lender 1's loan
+ 173.2s  ok  lender 3 paid out 0 and has 25000 left
+ 173.2s  ok  the third loan paid out 0
+ 174.8s  ok  an outsider can't read the limit
+ 175.5s  ok  an outsider can't read the total
+ 175.5s  wrote src/data/run.json

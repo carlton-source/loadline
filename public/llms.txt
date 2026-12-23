@@ -4,4 +4,4 @@
 
 A borrower sets one encrypted debt limit. Each lender's loan is added to an encrypted total onchain, and a loan that would pass the limit pays out zero. Lenders see their own loan and the limit, never the total or each other.
 
-Status: the contract is written and tested locally. It is not deployed yet and has not been audited.
+Status: the contract runs on BSC testnet at 0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E, with test dollars. In a real run, two loans of 20,000 and 18,000 were funded against a limit of 50,000, and a third of 18,000 paid out zero. We played every party. The site cannot open a line yet. The contract has not been audited.

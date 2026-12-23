@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { Run, RunLoan } from "@/lib/run";
+import { explorer, type Run, type RunLoan } from "@/lib/run";
 import "./load-scene.css";
 
 // The signature: a ship's side, its cargo and the load line. Loans are containers, the water is
@@ -150,7 +150,7 @@ export function LoadScene({ run }: { run: Run | null }) {
           {run ? (
             <>
               A real run on BSC testnet, in test dollars. We played every party and published what each decrypted.{" "}
-              <a href={`https://testnet.bscscan.com/address/${run.contract}`}>Contract, read at block {usd.format(run.block)}</a>
+              <a href={`${explorer}/address/${run.contract}`}>Contract, read at block {usd.format(run.block)}</a>
             </>
           ) : (
             "The scene fills in after the first run on BSC testnet. It shows only real values."

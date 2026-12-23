@@ -1,6 +1,6 @@
 import { LoadScene } from "@/components/load-scene";
 import { Mark } from "@/components/mark";
-import { run } from "@/lib/run";
+import { explorer, run } from "@/lib/run";
 import site from "@/lib/site.json";
 
 export default function Home() {
@@ -47,12 +47,32 @@ export default function Home() {
             <li>Visible: wallet addresses, times, due dates and contract events.</li>
           </ul>
         </section>
-        {!run && (
-          <p className="max-w-[65ch] text-text-muted lg:col-span-3">
-            Where this stands: the contract is written and tested locally. It isn&rsquo;t deployed yet, so you can&rsquo;t open a
-            line from this page today. It has not been audited.
-          </p>
+        {run && (
+          <section className="path lg:col-span-3" aria-labelledby="proof">
+            <h2 id="proof">The refusal doesn&rsquo;t show</h2>
+            <p className="max-w-[65ch]">
+              Loan 2 was paid and loan 3 was refused. Onchain, both emit the same events and use the same gas. Check the transactions
+              yourself.
+            </p>
+            <ul className="proof">
+              {run.loans.map((l) => (
+                <li key={l.id}>
+                  <a href={`${explorer}/tx/${l.tx}`}>
+                    <b>Loan {l.id}</b>
+                    <span>{l.gas.toLocaleString("en-US")} gas</span>
+                    <span className="text-text-muted">
+                      {l.tx.slice(0, 6)}…{l.tx.slice(-4)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
+        <p className="max-w-[65ch] text-text-muted lg:col-span-3">
+          Where this stands: {run ? "the contract runs on BSC testnet" : "the contract is written and tested locally, and isn’t deployed yet"}.
+          You can&rsquo;t open a line from this page yet. The contract has not been audited.
+        </p>
       </div>
     </main>
   );

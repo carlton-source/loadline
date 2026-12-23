@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   createPublicClient, createWalletClient, encodeDeployData, encodeFunctionData, formatEther, getContractAddress, http, isAddress, parseEther,
-  type Address, type Hex,
+  getAddress, type Address, type Hex,
 } from "viem";
 import { mnemonicToAccount } from "viem/accounts";
 import { bscTestnet as chain } from "viem/chains";
@@ -143,7 +143,7 @@ async function run(existing?: Address) {
   let contract = existing;
   if (!contract) {
     const receipt = await send(deployer, null, deployData, "deploy Loadline");
-    contract = receipt.contractAddress!;
+    contract = getAddress(receipt.contractAddress!);
     log(`contract ${contract}   resume with --at ${contract}`);
   }
   const at = contract;
@@ -215,7 +215,8 @@ async function run(existing?: Address) {
     // The payout itself, from the lender's own balance: the token is the witness, not our ledger.
     const left = await read(lender, CUSDC_MOCK, await pub.readContract({ address: CUSDC_MOCK, abi: dollarAbi, functionName: "confidentialBalanceOf", args: [lender.address] }));
     must(left === FLOAT - paid, `lender ${id} paid out ${paid} and has ${left} left`);
-    loans.push({ id, owed, paid, tx: txs[i] });
+    const { gasUsed } = await pub.getTransactionReceipt({ hash: txs[i] });
+    loans.push({ id, owed, paid, tx: txs[i], gas: Number(gasUsed) });
   }
   must(loans[2].paid === 0, "the third loan paid out 0");
   await cannotRead(deployer, at, limitHandle, "an outsider can't read the limit");

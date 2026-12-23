@@ -3,8 +3,8 @@
 ## Claims
 | # | Claim | Proof | Status | Checked |
 |---|---|---|---|---|
-| C-1 | Lenders share one debt limit without showing each other a single loan. | E-001 | qualified: local tests only, not yet on testnet | 2026-12-22 |
-| C-2 | A refusal looks the same as an approval from outside. | E-001 | qualified: compares events, topic counts, data lengths and status, locally | 2026-12-22 |
+| C-1 | Lenders share one debt limit without showing each other a single loan. | E-001, E-007 | verified on BSC testnet, with test dollars and us playing every party. Who asked whom, and when, is public | 2026-12-23 |
+| C-2 | A refusal looks the same as an approval from outside. | E-001, E-007 | verified for one pair on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
 
 ## Proofs
 | # | Date | What | Proof |
@@ -15,3 +15,4 @@
 | E-004 | 2026-12-22 | Funding a loan uses 1,668,096 HCU, with a deepest chain of 988,000. Zama's docs give limits of 20,000,000 and 5,000,000 | Measured locally with `@fhevm/forge` |
 | E-005 | 2026-12-22 | Landing page, local production build: no sideways scroll from 320 to 1920 px, every text at or above WCAG AA contrast measured on rendered pixels at 375 and 1440 px, keyboard switch works, motion ends within 5 s and is off under reduced motion | `scripts/ui-audit.mjs` and a pixel check, run by hand |
 | E-006 | 2026-12-22 | The whole run simulated on BSC testnet by a live node, with real encrypted inputs: 21 of 21 steps behave as expected, and another wallet can't reuse the borrower's encrypted limit. Nothing was sent, and nothing was decrypted. In that simulation, funding loan 2 (fits) and loan 3 (does not) used the same gas, 804,923 | `node --env-file=.env.local scripts/run-loans.mts --check` |
+| E-007 | 2026-12-23 | Real run on BSC testnet, contract `0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E`: 20 of 20 transactions succeeded. Loans 1 and 2 paid 20,000 and 18,000; loan 3 paid 0. The borrower read 38,000 of 50,000. 8 of 8 forbidden reads were refused as not entitled. Loan 2 (paid) and loan 3 (refused) emitted 33 logs of the same layout and used 804,923 gas each | `docs/evidence/run-2026-12-23/` |
