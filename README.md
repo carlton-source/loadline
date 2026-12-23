@@ -63,7 +63,7 @@ Each lender decrypted their own loan and the limit. The script then asked Zama f
 
 Ready:
 
-- The contract picks Zama's addresses by network, BNB Smart Chain mainnet included, so it needs no code change. We checked that contracts are live at [those addresses](https://docs.zama.org/protocol/addresses/mainnet/core.md). We haven't deployed ours there.
+- The contract picks Zama's addresses by network, BNB Smart Chain mainnet included, so it needs no code change. Contracts are already deployed at [those addresses](https://docs.zama.org/protocol/addresses/mainnet/core.md), and [Zama plans to open that network in 2027](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain). We haven't deployed ours there.
 - Funding a loan uses about 8% of the encrypted computation Zama allows in one transaction.
 
 Still needed, in order:

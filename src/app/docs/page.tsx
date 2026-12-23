@@ -203,7 +203,11 @@ export default function Docs() {
               <a className="link" href="https://docs.zama.org/protocol/addresses/mainnet/core.md">
                 Zama&rsquo;s BNB Smart Chain addresses
               </a>{" "}
-              are built in. We checked that contracts are live there. We haven&rsquo;t deployed ours.
+              are built in. Contracts are already deployed at them, and{" "}
+              <a className="link" href="https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain">
+                Zama plans to open that network in 2027
+              </a>
+              . We haven&rsquo;t deployed ours there.
             </li>
             <li>Funding a loan uses about 8% of the encrypted computation Zama allows in one transaction.</li>
           </ul>
