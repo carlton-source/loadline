@@ -33,3 +33,17 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Decision:** a loan keeps an encrypted `paidOut`, readable by its borrower and lender only, and the times it was asked for and decided. The contract was redeployed; the first one is retired.
 **Why:** a refused loan and a repaid one both owe zero, so neither side could tell them apart later. Old event logs can't fill the gap: the public nodes checked serve 10,000 blocks at most.
 **Consequence:** the app reads everything from contract state.
+
+## D-008 · A practice run needs no wallet · 2026-12-23 · accepted
+**Decision:** a visitor can play the borrower and all three lenders with four keys made in their browser. A sponsor wallet that holds only test BNB pays for their gas, through one endpoint. A connected wallet works on the same screens.
+**Why:** the product needs four parties. Asking someone to fund four wallets before they see it work would lose them.
+**Consequence:** nothing is simulated: every loan is a real transaction, and the public view reads the same contract. The endpoint refuses calls from other sites, wallets that already have enough gas, more than 30 payments an hour in total, and any payment once the sponsor is nearly empty.
+
+## D-009 · The site carries Zama's public key files · 2026-12-23 · accepted
+**Decision:** the two public key files that encryption needs, 4.6 MB, are served from this site in 512 KB pieces, with retries. If Zama publishes new ones, the site passes them through from Zama's storage.
+**Why:** four of six downloads from the storage bucket were cut short on a poor connection, and one browser run waited 90 seconds without finishing.
+**Consequence:** trust doesn't move: the SDK checks the files against the key published onchain before using them.
+
+## D-010 · The app reads contract state, never event logs · 2026-12-23 · accepted
+**Decision:** loans, limits and outcomes come from contract calls. Receipts and the names people give lenders are kept in their own browser.
+**Consequence:** someone opening the app on a second device sees every loan, but not the links to its transactions.

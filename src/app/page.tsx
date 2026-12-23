@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LoadScene } from "@/components/load-scene";
 import { Mark } from "@/components/mark";
 import { explorer, run } from "@/lib/run";
@@ -12,18 +13,30 @@ export default function Home() {
             <Mark className="size-7" />
             {site.name}
           </p>
-          <a className="btn btn-secondary max-lg:hidden" href="#lender">
+          <Link className="btn btn-secondary max-lg:hidden" href="/lend">
             Fund a request
-          </a>
-          <a className="btn btn-primary" href="#borrower">
+          </Link>
+          <Link className="btn btn-primary" href="/borrow">
             Open a debt line
-          </a>
+          </Link>
         </header>
         <h1 className="headline px-(--gutter) pt-1 lg:pt-3">{site.thesis}</h1>
         <LoadScene run={run} />
       </div>
 
       <div className="grid gap-10 border-t border-divider px-(--gutter) py-14 lg:grid-cols-3 lg:gap-6 lg:py-20">
+        <section className="flex flex-col items-start gap-5 lg:col-span-3 lg:pb-6" aria-labelledby="try">
+          <div className="path">
+            <h2 id="try">Play every part yourself</h2>
+            <p className="max-w-[60ch]">
+              Set a limit, ask three lenders, and answer for each of them. Every loan is a real transaction on BSC testnet. You don&rsquo;t
+              need a wallet, an account or any money.
+            </p>
+          </div>
+          <Link className="btn btn-primary" href="/borrow">
+            Start a practice run
+          </Link>
+        </section>
         <section id="borrower" className="path">
           <h2>Borrower</h2>
           <ol>
@@ -37,7 +50,7 @@ export default function Home() {
           <ol>
             <li>Open the request a borrower sent you.</li>
             <li>Check the loan and the limit. Only you and the borrower can read the loan.</li>
-            <li>Fund it. If it would pass the limit, it pays out 0.</li>
+            <li>Fund it. If it would go over the limit, it pays out 0.</li>
           </ol>
         </section>
         <section id="public" className="path">
@@ -70,8 +83,7 @@ export default function Home() {
           </section>
         )}
         <p className="max-w-[65ch] text-text-muted lg:col-span-3">
-          Where this stands: {run ? "the contract runs on BSC testnet" : "the contract is written and tested locally, and isn’t deployed yet"}.
-          You can&rsquo;t open a line from this page yet. The contract has not been audited.
+          Where this stands: Loadline runs on BSC testnet, with test dollars only. The contract has not been audited.
         </p>
       </div>
     </main>

@@ -46,7 +46,7 @@ function viewsFor(run: Run | null): View[] {
       status: (
         <>
           <b>The borrower sees everything.</b> {usd.format(run.drawn)} of {usd.format(run.limit)} used.
-          {refused.length > 0 && " The third loan would pass the limit, so it paid out 0."}
+          {refused.length > 0 && " The third loan would go over the limit, so it paid out 0."}
         </>
       ),
     },
@@ -57,7 +57,7 @@ function viewsFor(run: Run | null): View[] {
         l.paid > 0 ? (
           <><b>Lender {l.id} {lender}</b> {hidden}</>
         ) : (
-          <><b>Lender {l.id} sees that their loan paid out 0.</b> It would have passed the limit. The total stays hidden.</>
+          <><b>Lender {l.id} sees that their loan paid out 0.</b> It would have gone over the limit. The total stays hidden.</>
         ),
     })),
     pub,

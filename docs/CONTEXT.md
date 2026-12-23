@@ -19,3 +19,9 @@ Checked facts about dependencies. Read before touching an integration.
 - The first encryption is slow. Load the keys before the user needs them.
 - The Zama config is written to storage by the constructor, so placing only the runtime code in a call override makes every encrypted input revert. Simulate the deployment too (`eth_simulateV1`, which the public BSC testnet node supports).
 - The run needs about 0.001 tBNB at 0.1 gwei. Faucets checked 2026-12-22: BNB Chain, QuickNode, Chainstack and Tatum all want a mainnet balance. The BNB Chain Telegram bot and GHOST don't, but both had reached their daily limit.
+- Encrypting in a browser needs the page to be cross-origin isolated to use every core: about 5 s with `COOP: same-origin` and `COEP: credentialless`, about 13 s without.
+- The key files come from Zama's storage bucket, and long downloads get cut short. A cut file still looks like a success, so check its length. Range requests work there and on this site.
+- `https://bsc-testnet-rpc.publicnode.com` serves at most 10,000 blocks of logs a query, and answers old nonces about 8,000 blocks back.
+- After `refreshLimit`, Zama can take a few seconds to accept the new right to read. Ask again; the first answer can be a refusal.
+- One value a party can't read fails the whole decryption batch. Ask for the rest one by one.
+- A practice run uses about 0.001 tBNB of the sponsor's money. Each action costs about 0.00005 tBNB at 0.1 gwei.
