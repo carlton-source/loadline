@@ -6,6 +6,8 @@ A borrower sets one encrypted debt limit. Each loan is added to an encrypted tot
 
 Built on the Zama Protocol for BNB Smart Chain testnet.
 
+**Live:** [loadline-alpha.vercel.app](https://loadline-alpha.vercel.app)
+
 ## Status
 
 The contract runs on BSC testnet: [`0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E`](https://testnet.bscscan.com/address/0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E). It uses test dollars and has not been audited. The site shows a real run, but you can't open a line from it yet.
