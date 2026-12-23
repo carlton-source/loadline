@@ -1,14 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Footer, SiteBar } from "@/components/site";
 import site from "@/lib/site.json";
+
+export const metadata: Metadata = { title: `Not found · ${site.name}` };
 
 export default function NotFound() {
   return (
-    <main className="px-(--gutter) py-16">
-      <p className="text-small text-text-muted">{site.name}</p>
-      <h1 className="mt-2 headline">There&rsquo;s nothing at this address.</h1>
-      <Link href="/" className="mt-6 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
-        Back to {site.name}
-      </Link>
-    </main>
+    <>
+      <SiteBar />
+      <main className="min-h-[60svh] px-(--gutter) py-12">
+        <h1 className="headline">There&rsquo;s nothing at this address</h1>
+        <p className="mt-4 max-w-[60ch]">
+          If someone sent you a request, open the link again. It ends in <code>/lend?loan=</code> and a number.
+        </p>
+        <Link href="/" className="btn btn-secondary mt-6">
+          Back to the start
+        </Link>
+      </main>
+      <Footer />
+    </>
   );
 }

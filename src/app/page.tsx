@@ -1,28 +1,15 @@
 import Link from "next/link";
 import { LoadScene } from "@/components/load-scene";
-import { Mark } from "@/components/mark";
+import { Footer, SiteBar } from "@/components/site";
 import { explorer, run } from "@/lib/run";
 import site from "@/lib/site.json";
 
 export default function Home() {
   return (
+    <>
     <main>
       <div className="stage">
-        <header className="flex items-center gap-2 px-(--gutter) pt-3 pb-2 sm:gap-4 lg:pt-5 lg:pb-3">
-          <p className="mr-auto flex min-h-11 items-center gap-2 font-stencil text-[1.5rem] leading-none uppercase sm:text-[1.75rem]">
-            <Mark className="size-7" />
-            {site.name}
-          </p>
-          <Link className="link mr-4 inline-flex min-h-11 items-center max-lg:hidden" href="/docs">
-            How it works
-          </Link>
-          <Link className="btn btn-secondary max-lg:hidden" href="/lend">
-            Fund a request
-          </Link>
-          <Link className="btn btn-primary" href="/borrow">
-            Open a debt line
-          </Link>
-        </header>
+        <SiteBar />
         <h1 className="headline px-(--gutter) pt-1 pb-3 lg:pt-3">{site.thesis}</h1>
         <LoadScene run={run} />
       </div>
@@ -109,7 +96,7 @@ export default function Home() {
           </ul>
         </section>
         {run && (
-          <section className="path lg:col-span-3" aria-labelledby="proof">
+          <section className="path lg:col-span-3 lg:pt-6" aria-labelledby="proof">
             <h2 id="proof">The refusal doesn&rsquo;t show</h2>
             <p className="max-w-[65ch]">
               Loan 2 was paid and loan 3 was refused. Onchain, both emit the same events and use the same gas. Check the transactions
@@ -130,18 +117,9 @@ export default function Home() {
             </ul>
           </section>
         )}
-        <p className="max-w-[65ch] text-text-muted lg:col-span-3">
-          Where this stands: Loadline runs on BSC testnet, with test dollars only. The contract has not been audited. Read{" "}
-          <Link className="link" href="/docs">
-            how it works
-          </Link>{" "}
-          and{" "}
-          <Link className="link" href="/docs#mainnet">
-            what is left before mainnet
-          </Link>
-          .
-        </p>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

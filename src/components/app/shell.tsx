@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Mark } from "@/components/mark";
+import { Footer } from "@/components/site";
 import { useBook, useNow } from "@/lib/book";
 import { chain } from "@/lib/chain";
 import { short } from "@/lib/loan";
@@ -19,6 +20,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <QueryClientProvider client={client}>
       <Bar />
       <main className="app">{children}</main>
+      <Footer />
     </QueryClientProvider>
   );
 }

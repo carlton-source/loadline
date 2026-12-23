@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Mark } from "@/components/mark";
+import { CODE, Footer, SiteBar, SOURCE } from "@/components/site";
 import { explorer, run } from "@/lib/run";
 import site from "@/lib/site.json";
 import "./docs.css";
@@ -40,17 +39,9 @@ const calls: [string, string, string][] = [
 
 export default function Docs() {
   return (
+    <>
+    <SiteBar />
     <div className="docs">
-      <header className="docs-bar">
-        <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 font-stencil text-[1.5rem] leading-none uppercase">
-          <Mark className="size-6" />
-          {site.name}
-        </Link>
-        <Link className="btn btn-primary" href="/borrow">
-          Open a debt line
-        </Link>
-      </header>
-
       <nav className="docs-nav" aria-label="On this page">
         <ul>
           {sections.map(([id, label]) => (
@@ -162,7 +153,7 @@ export default function Docs() {
                 {run.contract}
               </a>
               . You can{" "}
-              <a className="link" href={`https://repo.sourcify.dev/97/${run.contract}`}>
+              <a className="link" href={SOURCE}>
                 read its source
               </a>
               , which Sourcify confirms is exactly what is deployed. It has no owner and no upgrade switch, so nobody can change the rules, us
@@ -181,7 +172,10 @@ export default function Docs() {
             ))}
           </dl>
           <p>
-            Twenty tests run on every change. They try to read another lender&rsquo;s loan, wrap the total with huge numbers, raise the limit,
+            <a className="link" href={`${CODE}/blob/main/contracts/test/Loadline.t.sol`}>
+              Twenty tests
+            </a>{" "}
+            run on every change. They try to read another lender&rsquo;s loan, wrap the total with huge numbers, raise the limit,
             fund without the money, act as someone else and fund twice. One uses random amounts to check that the total always matches the open
             loans.
           </p>
@@ -238,5 +232,7 @@ export default function Docs() {
         </section>
       </main>
     </div>
+    <Footer />
+    </>
   );
 }

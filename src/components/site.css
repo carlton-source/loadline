@@ -1,0 +1,102 @@
+.site-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem var(--gutter) 0.5rem;
+
+  @media (width >= 60rem) {
+    gap: 1rem;
+    padding-block: 1.25rem 0.75rem;
+  }
+}
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font: 900 1.5rem/1 var(--font-stencil);
+  text-transform: uppercase;
+
+  .site-bar & {
+    margin-right: auto;
+  }
+  @media (width >= 40rem) {
+    font-size: 1.75rem;
+  }
+}
+.site-nav {
+  display: none;
+
+  @media (width >= 60rem) {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+}
+
+/* The water the ship floats in, at the foot of every page. */
+.deep {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: clamp(2.5rem, 2rem + 2vw, 4rem) var(--gutter) 2rem;
+  background: linear-gradient(var(--color-water), var(--color-water-low) 60%);
+}
+.deep-swell {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  width: 100%;
+  height: 0.75rem;
+  fill: var(--color-water);
+}
+.deep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 2rem 1.5rem;
+
+  h2 {
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline transparent;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  @media (width >= 60rem) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    li a {
+      min-height: 2.25rem;
+    }
+  }
+}
+.deep-about {
+  grid-column: 1 / -1;
+
+  p {
+    max-width: 34ch;
+    margin-top: 0.5rem;
+  }
+  @media (width >= 60rem) {
+    grid-column: auto;
+  }
+}
+.deep-note {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: var(--text-small);
+}

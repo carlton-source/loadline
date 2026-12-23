@@ -51,6 +51,14 @@ export function PublicView() {
                 </Rows>
               </>
             )}
+          {practice && decided.length > 2 && (
+            <div className="stack">
+              <h2>That’s the whole run</h2>
+              <p className="quiet">You held three lenders to one limit, and none of them saw another’s loan. Go back and repay one to free up room.</p>
+              <Link className="btn btn-primary btn-wide" href={`/borrow?loan=${decided.at(-1)?.id}`}>Repay as the borrower</Link>
+              <Link className="btn btn-secondary btn-wide" href="/docs#refusal">Why the refusal doesn’t show</Link>
+            </div>
+          )}
           {practice && !line?.open && <Link className="btn btn-primary btn-wide" href="/borrow">Start as the borrower</Link>}
           <LookUp />
           <Sight hidden>Anyone can see who asked whom, and when. The amounts and the outcomes stay encrypted.</Sight>

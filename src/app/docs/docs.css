@@ -1,7 +1,7 @@
 /* A page to read: one column of text, one list of places to jump to. */
 .docs {
   display: grid;
-  padding: 0 var(--gutter) 5rem;
+  padding: clamp(0.5rem, 2vw, 2.5rem) var(--gutter) 5rem;
 
   @media (width >= 60rem) {
     grid-template-columns: 14rem minmax(0, 46rem) 1fr;
@@ -45,13 +45,6 @@
     color: var(--color-text-muted);
     font-weight: 700;
   }
-}
-.docs-bar {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  padding-block: 0.75rem;
-  margin-bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
 }
 .docs-lede {
   margin-top: 1rem;
