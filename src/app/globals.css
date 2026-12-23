@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Tokens: the only place hues live (DESIGN-RULES.md, sections 7-9). One dark theme, chosen for the
+ * Tokens: the only place hues live. One dark theme, chosen for the
  * product: a ship's side at the quay. Yellow means "act here"; red means "refused"; teal is debt.
  */
 @theme {
