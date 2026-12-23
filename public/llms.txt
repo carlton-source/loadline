@@ -11,3 +11,5 @@ Why: rival lenders don't show each other their books, so a borrower can promise 
 Who can decrypt what: the borrower reads everything on their line. A lender reads their own loan and the limit. The public reads no amounts, and can't see whether a loan was refused. Who asked whom, and when, is public.
 
 Docs, including the contract's functions, the limits and what is left before mainnet: /docs
+
+Demo video, 2:44, filmed on the live site: https://youtu.be/NZEjwhP_LoA

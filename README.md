@@ -6,7 +6,7 @@ A borrower sets one encrypted debt limit. Each loan is added to an encrypted tot
 
 Built on the Zama Protocol for BNB Smart Chain testnet.
 
-**Live:** [loadline-alpha.vercel.app](https://loadline-alpha.vercel.app) · **Docs:** [how it works](https://loadline-alpha.vercel.app/docs)
+**Live:** [loadline-alpha.vercel.app](https://loadline-alpha.vercel.app) · **Demo video:** [2:44](https://youtu.be/NZEjwhP_LoA) · **Docs:** [how it works](https://loadline-alpha.vercel.app/docs)
 
 ## Why
 
