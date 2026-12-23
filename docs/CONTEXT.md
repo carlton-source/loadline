@@ -27,3 +27,4 @@ Checked facts about dependencies. Read before touching an integration.
 - A practice run uses about 0.001 tBNB of the sponsor's money. Each action costs about 0.00005 tBNB at 0.1 gwei.
 - The SDK gives its encryption worker (2.9 MB compressed) ten seconds to start, then encrypts on the page itself. On a slow connection that always happens. Start the worker first and pass it in with `offloadWorker`.
 - Two transactions sent at once from one wallet take the same nonce, and the second is refused as "replacement transaction underpriced". Queue them.
+- Two of Vercel's addresses (`216.198.79.3`, `64.29.17.3`) sometimes don't answer from the build network, for any `vercel.app` site. Compare with `curl --connect-to ::64.239.109.65:` before blaming a deploy.
