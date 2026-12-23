@@ -4,7 +4,7 @@
 | # | Claim | Proof | Status | Checked |
 |---|---|---|---|---|
 | C-1 | Lenders share one debt limit without showing each other a single loan. | E-001, E-009 | verified on BSC testnet, with test dollars and us playing every party. Who asked whom, and when, is public | 2026-12-23 |
-| C-2 | A refusal looks the same as an approval from outside. | E-001, E-009 | verified for one pair on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
+| C-2 | A refusal looks the same as an approval from outside. | E-001, E-009, E-020 | verified for two runs on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
 | C-3 | Anyone can try the whole thing from the site, with the Rabby wallet or without one. MetaMask works when the site runs locally. | E-010, E-019, E-020 | verified on the live site while the sponsor wallet has test BNB | 2026-12-23 |
 | C-4 | Tricolor allegedly pledged about $2.2 billion of collateral and had about $1.4 billion; its former operating chief pleaded guilty and its founder pleaded not guilty. | E-015 | verified from the prosecutors' release and Bloomberg's report. The founder's trial is pending: check again before publishing | 2026-12-23 |
 | C-5 | The contract needs no code change for BNB Smart Chain mainnet, and Zama's contracts are live there. | E-016 | verified by reading the installed source and the chain. Loadline has not been deployed there | 2026-12-23 |
