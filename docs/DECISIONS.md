@@ -69,3 +69,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 ## D-015 · The app names the fee, and lets you pick the account · 2026-12-23 · accepted
 **Decision:** every transaction carries a fee 20% above the network's price. "Use another account" opens the wallet's own picker.
 **Why:** trying the real MetaMask showed it offering ten times the price, and gave no obvious way to change account. The product has a borrower and lenders, so people testing it alone will switch.
+
+## D-016 · No domain of our own · 2026-12-23 · accepted
+**Decision:** the site stays on its `vercel.app` address. MetaMask refuses transactions there until its scanner clears it.
+**Why:** the domain would be bought for this one case. The practice run does everything without a wallet, and MetaMask works on a local copy.
+**Consequence:** the README and claims table say so. The video's wallet steps are filmed on a local build against the real test network, and labelled.
