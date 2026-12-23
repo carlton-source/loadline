@@ -51,8 +51,10 @@ function party(index: number) {
 type Party = ReturnType<typeof party>;
 
 const deployer = party(0);
-const borrower = party(1);
-const lenders = [party(2), party(3), party(4)];
+// Each full run needs wallets with no earlier balance, or the payout check can't be exact.
+const FIRST = 11;
+const borrower = party(FIRST);
+const lenders = [party(FIRST + 1), party(FIRST + 2), party(FIRST + 3)];
 
 const artifact = JSON.parse(readFileSync("contracts/out/Loadline.sol/Loadline.json", "utf8"));
 const deployData = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode.object as Hex, args: [CUSDC_MOCK] });
@@ -207,11 +209,13 @@ async function run(existing?: Address) {
     const owed = await read(lender, at, loan.owed);
     const principal = await read(lender, at, loan.principal);
     const booked = await read(lender, at, loan.outstanding);
+    const paid = await read(lender, at, loan.paidOut);
     must(owed === LOANS[i], `lender ${id} reads their own loan, ${owed}`);
     must((await read(lender, at, limitHandle)) === LIMIT, `lender ${id} reads the limit`);
     await cannotRead(lender, at, drawnHandle, `lender ${id} can't read the total`);
     await cannotRead(lender, at, (await loanOf((id % 3) + 1)).owed, `lender ${id} can't read lender ${(id % 3) + 1}'s loan`);
-    const paid = booked === 0 ? 0 : principal;
+    await cannotRead(lender, at, (await loanOf((id % 3) + 1)).paidOut, `lender ${id} can't read what lender ${(id % 3) + 1} paid out`);
+    must(paid === (booked === 0 ? 0 : principal), `lender ${id} reads what was paid out, ${paid}`);
     // The payout itself, from the lender's own balance: the token is the witness, not our ledger.
     const left = await read(lender, CUSDC_MOCK, await pub.readContract({ address: CUSDC_MOCK, abi: dollarAbi, functionName: "confidentialBalanceOf", args: [lender.address] }));
     must(left === FLOAT - paid, `lender ${id} paid out ${paid} and has ${left} left`);

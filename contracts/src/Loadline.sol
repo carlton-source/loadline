@@ -26,12 +26,15 @@ contract Loadline is ZamaMultiChainConfig {
 
     struct Loan {
         address borrower;
+        uint48 askedAt;
+        uint48 decidedAt;
         address lender;
         uint48 due;
         Status status;
         euint64 principal; // what the lender sends
         euint64 owed; // what the borrower asked to pay back, fee included
-        euint64 outstanding; // what is still owed; zero if the loan was refused
+        euint64 paidOut; // what the borrower received: the principal, or zero if refused
+        euint64 outstanding; // what is still owed
     }
 
     IERC7984 public immutable TOKEN;
@@ -95,6 +98,7 @@ contract Loadline is ZamaMultiChainConfig {
         id = ++loanCount;
         Loan storage loan = _loans[id];
         loan.borrower = msg.sender;
+        loan.askedAt = _now();
         loan.lender = lender;
         loan.due = due;
         loan.status = Status.Asked;
@@ -131,6 +135,7 @@ contract Loadline is ZamaMultiChainConfig {
         if (loan.status != Status.Asked) revert WrongStatus();
         if (loan.due <= block.timestamp) revert BadDueDate();
         loan.status = Status.Decided;
+        loan.decidedAt = _now();
 
         Line storage line = _lines[loan.borrower];
         euint64 next = FHE.add(line.drawn, loan.owed);
@@ -142,6 +147,7 @@ contract Loadline is ZamaMultiChainConfig {
         ebool funded = FHE.and(fits, FHE.eq(sent, loan.principal));
         euint64 booked = FHE.select(funded, loan.owed, FHE.asEuint64(0));
 
+        loan.paidOut = _share(sent, loan.borrower, loan.lender);
         loan.outstanding = _share(booked, loan.borrower, loan.lender);
         _setDrawn(line, loan.borrower, FHE.add(line.drawn, booked));
         emit LoanDecided(id);
@@ -187,6 +193,12 @@ contract Loadline is ZamaMultiChainConfig {
     }
 
     // --- Internals --------------------------------------------------------------------------
+
+    function _now() private view returns (uint48) {
+        // casting to 'uint48' is safe because a timestamp fits for millions of years
+        // forge-lint: disable-next-line(unsafe-typecast)
+        return uint48(block.timestamp);
+    }
 
     function _openLineOf(address borrower) private view returns (Line storage line) {
         line = _lines[borrower];

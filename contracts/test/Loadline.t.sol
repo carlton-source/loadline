@@ -126,6 +126,32 @@ contract LoadlineTest is TestFhevm {
         assertEq(_owedTo(1, _lend(1, 1, 1)), 0);
     }
 
+    /// Both a refused loan and a repaid one owe zero. What was paid out tells them apart.
+    function test_paidOutTellsARefusalFromARepaidLoan() public {
+        _open(100);
+        usd.mint(borrower, 500);
+        uint256 a = _lend(0, 90, 100);
+        uint256 b = _lend(1, 40, 40);
+        _repay(a, 100);
+        assertEq(_owedTo(0, a), 0);
+        assertEq(_owedTo(1, b), 0);
+        assertEq(this.read(book.loanOf(a).paidOut, "ada"), 90);
+        assertEq(this.read(book.loanOf(b).paidOut, "ben"), 0);
+        assertEq(this.read(book.loanOf(b).paidOut, "borrower"), 0);
+    }
+
+    function test_loansRecordWhenTheyWereAskedAndDecided() public {
+        _open(100);
+        uint256 asked = vm.getBlockTimestamp();
+        uint256 id = _ask(0, 50, 50);
+        assertEq(book.loanOf(id).askedAt, asked);
+        assertEq(book.loanOf(id).decidedAt, 0);
+        vm.warp(asked + 1 hours);
+        vm.prank(lenders[0]);
+        book.fund(id);
+        assertEq(book.loanOf(id).decidedAt, asked + 1 hours);
+    }
+
     function test_feeCountsTowardTheLimit() public {
         _open(100);
         uint256 id = _lend(0, 100, 101);
@@ -143,6 +169,7 @@ contract LoadlineTest is TestFhevm {
         // Readable by the people it belongs to, so the refusals below are about permission.
         assertEq(this.read(limit, "ada"), 100);
         assertEq(this.read(adas.outstanding, "ada"), 50);
+        assertEq(this.read(adas.paidOut, "ada"), 50);
         assertEq(this.read(bens.outstanding, "ben"), 40);
         assertEq(this.read(drawn, "borrower"), 90);
         for (uint256 i; i < 3; ++i) {
@@ -151,6 +178,8 @@ contract LoadlineTest is TestFhevm {
         _refused(adas.outstanding, "ben");
         _refused(adas.principal, "ben");
         _refused(adas.owed, "ben");
+        _refused(adas.paidOut, "ben");
+        _refused(adas.paidOut, "outsider");
         _refused(limit, "outsider");
         _refused(adas.outstanding, "outsider");
     }

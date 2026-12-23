@@ -3,8 +3,8 @@
 ## Claims
 | # | Claim | Proof | Status | Checked |
 |---|---|---|---|---|
-| C-1 | Lenders share one debt limit without showing each other a single loan. | E-001, E-007 | verified on BSC testnet, with test dollars and us playing every party. Who asked whom, and when, is public | 2026-12-23 |
-| C-2 | A refusal looks the same as an approval from outside. | E-001, E-007 | verified for one pair on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
+| C-1 | Lenders share one debt limit without showing each other a single loan. | E-001, E-009 | verified on BSC testnet, with test dollars and us playing every party. Who asked whom, and when, is public | 2026-12-23 |
+| C-2 | A refusal looks the same as an approval from outside. | E-001, E-009 | verified for one pair on testnet: same events, layout, status and gas. Encrypted contents and IDs differ. Later activity, such as a repayment, could still hint at the outcome | 2026-12-23 |
 
 ## Proofs
 | # | Date | What | Proof |
@@ -17,3 +17,4 @@
 | E-006 | 2026-12-22 | The whole run simulated on BSC testnet by a live node, with real encrypted inputs: 21 of 21 steps behave as expected, and another wallet can't reuse the borrower's encrypted limit. Nothing was sent, and nothing was decrypted. In that simulation, funding loan 2 (fits) and loan 3 (does not) used the same gas, 804,923 | `node --env-file=.env.local scripts/run-loans.mts --check` |
 | E-007 | 2026-12-23 | Real run on BSC testnet, contract `0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E`: 20 of 20 transactions succeeded. Loans 1 and 2 paid 20,000 and 18,000; loan 3 paid 0. The borrower read 38,000 of 50,000. 8 of 8 forbidden reads were refused as not entitled. Loan 2 (paid) and loan 3 (refused) emitted 33 logs of the same layout and used 804,923 gas each | `docs/evidence/run-2026-12-23/` |
 | E-008 | 2026-12-23 | The page is live at https://loadline-alpha.vercel.app and opens logged out: the thesis is in the HTML, the link preview image loads, the console is clean, and nothing scrolls sideways from phone to desktop | Browser checks run by hand on the live address |
+| E-009 | 2026-12-23 | Second real run, on the updated contract `0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`, which also records what each loan paid out: 20 of 20 transactions succeeded. Loans 1 and 2 paid 20,000 and 18,000; loan 3 paid 0. The borrower read 38,000 of 50,000. 11 of 11 forbidden reads were refused as not entitled. Loan 2 (paid) and loan 3 (refused) emitted 36 logs of the same layout and used 870,333 gas each. 20 contract tests pass | `docs/evidence/run-2026-12-23-paid-out/` |

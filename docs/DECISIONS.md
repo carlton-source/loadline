@@ -28,3 +28,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 ## D-006 · The scene stays empty until a real run fills it · 2026-12-22 · accepted
 **Decision:** `src/data/run.json` is `null` until three loans have run on BSC testnet. Until then the page says there are no loans onchain.
 **Consequence:** the run's values are ours to publish, since we play every party. The page says so.
+
+## D-007 · Each loan records what it paid out, and when · 2026-12-23 · accepted
+**Decision:** a loan keeps an encrypted `paidOut`, readable by its borrower and lender only, and the times it was asked for and decided. The contract was redeployed; the first one is retired.
+**Why:** a refused loan and a repaid one both owe zero, so neither side could tell them apart later. Old event logs can't fill the gap: the public nodes checked serve 10,000 blocks at most.
+**Consequence:** the app reads everything from contract state.

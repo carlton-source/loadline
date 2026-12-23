@@ -10,7 +10,7 @@ Built on the Zama Protocol for BNB Smart Chain testnet.
 
 ## Status
 
-The contract runs on BSC testnet: [`0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E`](https://testnet.bscscan.com/address/0xb4513DbFd523c0D90711f676AaAc1E5C5F4c965E). It uses test dollars and has not been audited. The site shows a real run, but you can't open a line from it yet.
+The contract runs on BSC testnet: [`0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610`](https://testnet.bscscan.com/address/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610). It uses test dollars and has not been audited. The site shows a real run, but you can't open a line from it yet.
 
 ## The run
 
@@ -18,11 +18,11 @@ One borrower, three lenders, a limit of 50,000 test dollars. We played every par
 
 | Loan | Asked | Paid out | Funding transaction | Gas |
 |---|---|---|---|---|
-| 1 | 20,000 | 20,000 | [`0x3d71afbe…`](https://testnet.bscscan.com/tx/0x3d71afbe2bf83bae3ce61a92bb8ad3c21382398e6d1f3f6df1a4cb962988ab91) | 830,324 |
-| 2 | 18,000 | 18,000 | [`0xfe6ec152…`](https://testnet.bscscan.com/tx/0xfe6ec1526a951ce924b706d7dad810132527adeb2be0492bfb2d2971a6ee2697) | 804,923 |
-| 3 | 18,000 | 0, it would have passed the limit | [`0x2fc17a13…`](https://testnet.bscscan.com/tx/0x2fc17a138c985d3ae68b8a20ab779feac8183772053dd6557dab1f4ccdee65e7) | 804,923 |
+| 1 | 20,000 | 20,000 | [`0x933170cd…`](https://testnet.bscscan.com/tx/0x933170cddbc7354bba62038fb569e3c9bf416f3309e9cf32886bfc552d2f7afb) | 895,734 |
+| 2 | 18,000 | 18,000 | [`0x610a88c3…`](https://testnet.bscscan.com/tx/0x610a88c396cad4458517ebaf119123c9c6baee5540ca1381309ae163df9637b4) | 870,333 |
+| 3 | 18,000 | 0, it would have passed the limit | [`0xd6ec75eb…`](https://testnet.bscscan.com/tx/0xd6ec75eb15c9fa038910549cfcd51f17a6521fe71bd8714d2004f5d8b8004da7) | 870,333 |
 
-Each lender decrypted their own loan and the limit. The script then asked Zama for values each lender should not see, the total and another lender's loan, and was refused each time. The log and every transaction are saved in [docs/evidence/run-2026-12-23](docs/evidence/run-2026-12-23).
+Each lender decrypted their own loan and the limit. The script then asked Zama for values each lender should not see, the total, another lender's loan and what that lender paid out, and was refused each time. The log and every transaction are saved in [docs/evidence/run-2026-12-23-paid-out](docs/evidence/run-2026-12-23-paid-out).
 
 ## Who can read what
 
