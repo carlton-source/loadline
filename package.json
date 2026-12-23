@@ -2,11 +2,15 @@
   "name": "loadline",
   "version": "0.1.0",
   "private": true,
+  "description": "Lenders share one debt limit without showing each other a single loan.",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.ts\"",
+    "check:refusal": "node scripts/check-refusal.mts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
