@@ -27,6 +27,35 @@ const multicallAbi = parseAbi([
 ]);
 
 const visits = new Map<string, number[]>(); // per server instance: a first filter, not the real limit
+
+/**
+ * Two people can start in the same second. Sends from one server go out one at a time, and when
+ * another server takes our transaction number first, we take the next one.
+ */
+let last: Promise<unknown> = Promise.resolve();
+let used = -1;
+const TAKEN = /nonce too low|replacement transaction underpriced|already known/i;
+function inTurn(address: Address, write: (nonce: number) => Promise<Hex>): Promise<Hex> {
+  const turn = last.then(async () => {
+    for (let tries = 0; ; tries++) {
+      const next = await pub.getTransactionCount({ address, blockTag: "pending" });
+      // A node can be a moment behind our own last send.
+      const nonce = tries === 0 ? Math.max(next, used + 1) : next + (tries > 1 ? 1 : 0);
+      try {
+        const hash = await write(nonce);
+        used = nonce;
+        return hash;
+      } catch (error) {
+        used = -1;
+        if (tries === 5 || !TAKEN.test(String(error))) throw error;
+        await new Promise((r) => setTimeout(r, 400 + Math.random() * 1_200));
+      }
+    }
+  });
+  last = turn.catch(() => undefined);
+  return turn;
+}
+
 const no = (error: string, status: number) => Response.json({ error }, { status });
 
 export async function POST(request: Request) {
@@ -73,18 +102,22 @@ export async function POST(request: Request) {
 
   const wallet = createWalletClient({ account, chain, transport: http(RPC) });
   try {
-    const hash = await wallet.writeContract({
-      address: MULTICALL3,
-      abi: multicallAbi,
-      functionName: "aggregate3Value",
-      args: [calls],
-      value: addresses.reduce((sum, _, i) => sum + gift(i), 0n),
-    });
+    const hash = await inTurn(account.address, (nonce) =>
+      wallet.writeContract({
+        address: MULTICALL3,
+        abi: multicallAbi,
+        functionName: "aggregate3Value",
+        args: [calls],
+        value: addresses.reduce((sum, _, i) => sum + gift(i), 0n),
+        nonce,
+      }),
+    );
     const receipt = await pub.waitForTransactionReceipt({ hash, timeout: 30_000 });
     if (receipt.status !== "success") throw new Error(`Reverted: ${hash}`);
     visits.set(visitor, [...recent, Date.now()]);
     return Response.json({ hash });
   } catch (error) {
+    used = -1; // it may never have landed, so ask the chain again next time
     console.error("practice run failed", error);
     return no("The test network didn’t accept that. Try again in a moment.", 502);
   }
