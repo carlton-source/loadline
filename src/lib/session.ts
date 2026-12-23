@@ -158,7 +158,9 @@ export async function switchToTestnet(provider: EIP1193Provider) {
   try {
     await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
   } catch (error) {
-    if ((error as { code?: number }).code !== 4902) throw error; // 4902: the wallet doesn't know this chain
+    // The wallet doesn't know this chain. The standard code is 4902, but Rabby sends -32603 and says so in words.
+    const { code, message = "" } = error as { code?: number; message?: string };
+    if (code !== 4902 && !/unrecognized chain|adding the chain/i.test(message)) throw error;
     await provider.request({
       method: "wallet_addEthereumChain",
       params: [{ chainId, chainName: "BNB Smart Chain Testnet", nativeCurrency: chain.nativeCurrency, rpcUrls: [RPC], blockExplorerUrls: [chain.blockExplorers.default.url] }],
