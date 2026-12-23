@@ -13,3 +13,20 @@ Who can decrypt what: the borrower reads everything on their line. A lender read
 Docs, including the contract's functions, the limits and what is left before mainnet: /docs
 
 Demo video, 2:44, filmed on the live site: https://youtu.be/NZEjwhP_LoA
+
+## Judging criteria
+
+- Use case: rival lenders can enforce one limit on a shared borrower without a middleman who sees every loan. With public amounts, each lender would be publishing its book to its rivals, so the product would not work.
+- Confidentiality design: the limit, every loan amount and the total are encrypted with Zama's FHEVM. A refused loan doesn't revert, because a revert would publish the refusal.
+- Functionality: every action is a real transaction on BSC testnet, sent from the site.
+- User experience: a practice run needs no wallet, no test money and no sign-up.
+- Mainnet readiness: 20 contract tests, 9 app tests, CI on every push. No code change is needed for BNB Smart Chain mainnet. Not audited.
+
+## Links
+
+- [Code](https://github.com/carlton-source/loadline)
+- [Contract source](https://github.com/carlton-source/loadline/blob/main/contracts/src/Loadline.sol): `fund()` checks the limit on encrypted values
+- [Contract tests](https://github.com/carlton-source/loadline/blob/main/contracts/test/Loadline.t.sol)
+- [Claims and proofs](https://github.com/carlton-source/loadline/blob/main/docs/EVIDENCE.md)
+- [Verified source on Sourcify](https://repo.sourcify.dev/97/0x28E44dA4D22a75B83d1AECC4DB95E50Ca9F62610)
+- [A loan that paid out](https://testnet.bscscan.com/tx/0x610a88c396cad4458517ebaf119123c9c6baee5540ca1381309ae163df9637b4) and [a loan that was refused](https://testnet.bscscan.com/tx/0xd6ec75eb15c9fa038910549cfcd51f17a6521fe71bd8714d2004f5d8b8004da7): same status, gas and number of events
