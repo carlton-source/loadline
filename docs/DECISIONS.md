@@ -61,3 +61,11 @@ Append-only. To change a decision, add a new entry that supersedes it.
 ## D-013 · The contract source is public · 2026-12-23 · accepted
 **Decision:** published through Sourcify now, not in the last week, so anyone can check that the code matches the deployment.
 **Scope:** lender interviews, identity checks and the mainnet work stay on the path to mainnet. They are not part of this hackathon entry.
+
+## D-014 · The code is public · 2026-12-23 · accepted
+**Decision:** the repository is open under the MIT licence, before judging rather than at the end.
+**Why:** the track asks for clean, documented code, and a judge can't check code they can't open.
+
+## D-015 · The app names the fee, and lets you pick the account · 2026-12-23 · accepted
+**Decision:** every transaction carries a fee 20% above the network's price. "Use another account" opens the wallet's own picker.
+**Why:** trying the real MetaMask showed it offering ten times the price, and gave no obvious way to change account. The product has a borrower and lenders, so people testing it alone will switch.

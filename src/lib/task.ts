@@ -64,13 +64,20 @@ export async function send<const TAbi extends Abi, TName extends ContractFunctio
   if (party.provider && Number(await party.provider.request({ method: "eth_chainId" })) !== chain.id) await switchToTestnet(party.provider);
   const account = party.wallet.account!;
   // Estimating first turns a refusal by the contract into its named reason, before anything is signed.
-  const gas = await pub.estimateContractGas({ ...call, account } as unknown as Parameters<typeof pub.estimateContractGas>[0]);
+  const [gas, price] = await Promise.all([
+    pub.estimateContractGas({ ...call, account } as unknown as Parameters<typeof pub.estimateContractGas>[0]),
+    pub.getGasPrice(),
+  ]);
   if (party.kind === "practice") {
-    const [holds, price] = await Promise.all([pub.getBalance({ address: party.address }), pub.getGasPrice()]);
+    const holds = await pub.getBalance({ address: party.address });
     if (holds < LOW_GAS && holds < gas * price * 2n) await getGas(party.address);
   }
   const data = encodeFunctionData(call as unknown as Parameters<typeof encodeFunctionData>[0]);
-  const hash = await party.wallet.sendTransaction({ account, chain, to: call.address, data, gas: (gas * 115n) / 100n });
+  // Name the fee. Left to itself, MetaMask offers ten times what this network charges.
+  const fee = (price * 12n) / 10n;
+  const hash = await party.wallet.sendTransaction({
+    account, chain, to: call.address, data, gas: (gas * 115n) / 100n, maxFeePerGas: fee, maxPriorityFeePerGas: fee,
+  });
   const receipt = await pub.waitForTransactionReceipt({ hash });
   if (receipt.status !== "success") throw new BaseError("The transaction was reverted.");
   addReceipt({ hash, at: Math.floor(Date.now() / 1000), ...note });

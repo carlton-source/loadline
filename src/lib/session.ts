@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { createWalletClient, custom, http, numberToHex, type Address, type EIP1193Provider, type Hex, type WalletClient } from "viem";
+import { createWalletClient, custom, getAddress, http, numberToHex, type Address, type EIP1193Provider, type Hex, type WalletClient } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { chain, RPC } from "./chain";
 import { askForTestMoney } from "./gas";
@@ -115,13 +115,16 @@ export async function connect({ info, provider }: Detail, quiet = false) {
   const accounts = await provider.request({ method: quiet ? "eth_accounts" : "eth_requestAccounts" });
   if (!accounts[0]) return set({ status: "none" });
   const chainId = Number(await provider.request({ method: "eth_chainId" }));
-  const adopt = (address: Address, id: number) =>
+  const adopt = (given: Address, id: number) => {
+    // MetaMask gives addresses in lower case and the contract in mixed case. Keep one form everywhere.
+    const address = getAddress(given);
     set({
       status: "wallet",
       walletName: info.name,
       chainId: id,
       party: { address, name: "You", kind: "wallet", provider, wallet: createWalletClient({ account: address, chain, transport: custom(provider) }) },
     });
+  };
   adopt(accounts[0], chainId);
   store(WALLET, info.rdns);
   if (watched.has(provider)) return;
@@ -134,6 +137,20 @@ export async function connect({ info, provider }: Detail, quiet = false) {
   provider.on("chainChanged", (id) => {
     if (session.status === "wallet" && session.party.provider === provider) adopt(session.party.address, Number(id));
   });
+}
+
+/** Opens the wallet's own account picker. The page follows whatever is chosen there. */
+export async function chooseAccount() {
+  if (session.status !== "wallet") return;
+  const { party, walletName } = session;
+  const detail = wallets.find((w) => w.provider === party.provider);
+  const byHand = new Error(`Switch accounts in ${walletName}, and this page will follow.`);
+  if (!detail) throw byHand;
+  await detail.provider.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] }).catch((e: { code?: number }) => {
+    // Not every wallet has a picker that a site can open.
+    throw e?.code === 4001 ? e : byHand;
+  });
+  await connect(detail, true);
 }
 
 export async function switchToTestnet(provider: EIP1193Provider) {

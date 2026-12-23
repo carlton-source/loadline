@@ -22,6 +22,7 @@ export function explain(error: unknown): string {
     seen.add(e);
     const { code } = e as { code?: unknown };
     if (code === 4001 || /user (rejected|denied)|SigningRejected/i.test(`${e.name} ${e.message}`)) return "You cancelled in your wallet. Nothing was sent.";
+    if (code === 4100) return "Your wallet won’t let this site send anything. Allow the site in your wallet, or do a practice run instead.";
     if (/insufficient funds/i.test(e.message)) return "This wallet is out of test BNB for gas.";
     if (/EncryptionFailed/.test(e.name)) return "Your amount couldn’t be encrypted, so nothing was sent. Check your connection and try again.";
     if (/RelayerRequest|Decryption/.test(e.name)) return "Zama’s test network didn’t answer. Try again in a moment.";

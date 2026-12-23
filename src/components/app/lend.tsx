@@ -17,7 +17,7 @@ import { Hold, type Box } from "./hold";
 import { Manifest } from "./manifest";
 import { NextStep } from "./next-step";
 import { Copy, Desk, Row, Rows, Sealed, Sight, Steps, Waiting } from "./parts";
-import { useNames } from "./shell";
+import { OtherAccount, useNames } from "./shell";
 import { Start, WalletNeeds } from "./start";
 
 export function Lend() {
@@ -96,7 +96,8 @@ function LenderDesk({ party, chainOk }: { party: Party; chainOk: boolean }) {
     : strangers && party.kind === "wallet" ? (
       <>
         <h1>This request isn’t for this wallet</h1>
-        <p className="lead">It was sent to another address. Switch to that account in your wallet, and this page will follow.</p>
+        <p className="lead">It was sent to another address. Pick that account, and this page will follow.</p>
+        <OtherAccount />
       </>
     )
     : !selected ? <NoRequests party={party} />

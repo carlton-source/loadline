@@ -28,3 +28,7 @@ Checked facts about dependencies. Read before touching an integration.
 - The SDK gives its encryption worker (2.9 MB compressed) ten seconds to start, then encrypts on the page itself. On a slow connection that always happens. Start the worker first and pass it in with `offloadWorker`.
 - Two transactions sent at once from one wallet take the same nonce, and the second is refused as "replacement transaction underpriced". Queue them.
 - Two of Vercel's addresses (`216.198.79.3`, `64.29.17.3`) sometimes don't answer from the build network, for any `vercel.app` site. Compare with `curl --connect-to ::64.239.109.65:` before blaming a deploy.
+- MetaMask blocks transactions from sites on `vercel.app`, `netlify.app`, `pages.dev`, `github.io`, `fly.dev` and `onrender.com` that its scanner hasn't cleared, with error 4100. It lets the same app through on `localhost`, and its scanner had no complaint about addresses on their own domain.
+- MetaMask gives addresses in lower case; contract reads come back in mixed case. Compare them in one form (`getAddress`), or a wallet's own loans never appear.
+- Left to itself, MetaMask offers about ten times this network's gas price, enough to warn that a small balance won't cover it. Name the fee in the transaction.
+- Chrome no longer loads unpacked extensions from the command line. Chrome for Testing does.

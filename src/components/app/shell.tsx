@@ -8,10 +8,11 @@ import { Mark } from "@/components/mark";
 import { Footer } from "@/components/site";
 import { useBook, useNow } from "@/lib/book";
 import { chain } from "@/lib/chain";
+import { explain } from "@/lib/errors";
 import { short } from "@/lib/loan";
 import { useNotes } from "@/lib/notes";
 import { explorer } from "@/lib/run";
-import { leave, playLender, useSession, type LenderNo, type Session } from "@/lib/session";
+import { chooseAccount, leave, playLender, useSession, type LenderNo, type Session } from "@/lib/session";
 import { Icon } from "./parts";
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -106,10 +107,23 @@ function Who({ session }: { session: Session }) {
             ? `Made in this browser, on ${chain.name}. Leaving forgets their keys. Their loans stay onchain.`
             : "Loadline only uses the test network."}
         </p>
+        {!practice && <OtherAccount />}
         <button type="button" className="btn btn-secondary btn-wide" onClick={leave}>
           {practice ? "Leave this practice run" : "Disconnect"}
         </button>
       </div>
+    </>
+  );
+}
+
+export function OtherAccount() {
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <>
+      <button type="button" className="btn btn-secondary btn-wide" onClick={() => { setError(null); chooseAccount().catch((e: unknown) => setError(explain(e))); }}>
+        Use another account
+      </button>
+      {error && <p className="alert" role="alert">{error}</p>}
     </>
   );
 }
