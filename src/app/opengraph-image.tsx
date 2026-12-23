@@ -23,7 +23,7 @@ export default async function Image() {
         <div style={{ position: "absolute", left: 0, right: 0, top: LINE - 5, height: 10, background: white }} />
         <div style={{ position: "absolute", left: 940, top: LINE - 95, width: 190, height: 190, borderRadius: 95, border: `26px solid ${white}` }} />
         <div style={{ position: "absolute", left: 64, top: 48, fontSize: 44, letterSpacing: 1 }}>{site.name.toUpperCase()}</div>
-        <div style={{ position: "absolute", left: 64, top: 116, width: 1080, fontSize: 84, lineHeight: 0.98 }}>{site.thesis.toUpperCase()}</div>
+        <div style={{ position: "absolute", left: 64, top: 102, width: 1080, fontSize: 84, lineHeight: 1 }}>{site.thesis}</div>
       </div>
     ),
     { ...size, fonts: [{ name: "Big Shoulders", data: font, weight: 900, style: "normal" }] },

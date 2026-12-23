@@ -4,7 +4,7 @@
  * above it, so every loan is drawn to scale as a share of the limit.
  */
 .ls {
-  --L: clamp(14.5rem, 100svh - 34.25rem, 24rem);
+  --L: clamp(14.5rem, 100svh - 35.5rem, 19rem);
   --G: 9.25rem;
   display: contents;
 
@@ -111,8 +111,7 @@
 .ls-limit {
   left: var(--gutter);
   bottom: calc(var(--L) + 0.5rem);
-  font: 800 1.375rem/1 var(--font-stencil);
-  text-transform: uppercase;
+  font: 900 1.375rem/1 var(--font-display);
 
   @media (width <= 22.5rem) {
     font-size: 1.125rem;
@@ -142,7 +141,7 @@
   bottom: 0;
   width: 3rem;
   height: var(--L);
-  font: 800 1.25rem/1 var(--font-stencil);
+  font: 900 1.25rem/1 var(--font-display);
   background: linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.04) 40%, transparent), var(--color-plate);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 
@@ -231,7 +230,7 @@
     position: relative;
   }
   b {
-    font: 900 clamp(2.5rem, 1.8rem + 2.6vw, 4rem) / 0.88 var(--font-stencil);
+    font: 900 clamp(2.5rem, 1.8rem + 2.6vw, 4rem) / 0.88 var(--font-display);
     font-variant-numeric: tabular-nums;
     text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
   }
@@ -478,7 +477,8 @@
   }
   @media (width <= 22.5rem) {
     label {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
     }
   }
   @media (width >= 60rem) {

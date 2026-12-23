@@ -7,7 +7,7 @@
 @theme {
   /* Type: rem floors and ceilings, fluid between a 375 px phone and a 1440 px desktop. */
   --text-display: clamp(2.125rem, 1.7rem + 2.4vw, 3.5rem);
-  --text-display--line-height: 0.98;
+  --text-display--line-height: 1;
   --text-h1: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
   --text-h1--line-height: 1.12;
   --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
@@ -124,12 +124,11 @@
     font-weight: 900;
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
-    text-transform: uppercase;
     text-wrap: balance;
 
     @media (width >= 60rem) {
       font-size: clamp(3.25rem, 1.1rem + 3.7vw, 5.25rem);
-      line-height: 0.94;
+      line-height: 0.98;
     }
   }
 
@@ -196,7 +195,6 @@
       font-weight: 900;
       font-size: 2rem;
       line-height: 1;
-      text-transform: uppercase;
     }
     :is(ol, ul) {
       display: grid;
@@ -235,13 +233,71 @@
         }
       }
       b {
-        font: 900 1.5rem/1 var(--font-stencil);
-        text-transform: uppercase;
+        font: 900 1.5rem/1 var(--font-display);
       }
     }
     li::marker {
       color: var(--color-text-muted);
       font-weight: 700;
+    }
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* The problem, and two bars to one scale: what was promised, and what was there. */
+  .why {
+    display: grid;
+    gap: 2rem 3rem;
+
+    .path {
+      max-width: 60ch;
+    }
+    p + p {
+      margin-top: 0.75rem;
+    }
+    @media (width >= 60rem) {
+      grid-template-columns: 1fr 1fr;
+
+      .gap {
+        grid-area: 1 / 2 / span 2;
+      }
+    }
+  }
+  .gap {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+
+    figcaption {
+      color: var(--color-text-muted);
+      font-size: var(--text-small);
+    }
+  }
+  .gap-row {
+    display: grid;
+    align-content: center;
+    gap: 0.375rem;
+    min-height: clamp(6rem, 5rem + 4vw, 9rem);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-1);
+    outline: 0.125rem dashed var(--color-border);
+    outline-offset: -0.125rem;
+
+    b {
+      font: 900 clamp(2rem, 1.5rem + 2vw, 3.25rem) / 1 var(--font-display);
+    }
+    &[data-real] {
+      width: 63.6%; /* 1.4 of 2.2 */
+      background: var(--color-cargo-1);
+      outline: 0;
     }
   }
 }

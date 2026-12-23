@@ -103,8 +103,7 @@
 .hold-limit {
   left: var(--side);
   bottom: calc(var(--L) + 0.5rem);
-  font: 800 1.25rem/1 var(--font-stencil);
-  text-transform: uppercase;
+  font: 900 1.25rem/1 var(--font-display);
 
   @media (width >= 60rem) {
     bottom: calc(var(--L) + 0.75rem);
@@ -116,7 +115,7 @@
   bottom: 0;
   width: 3rem;
   height: var(--L);
-  font: 800 1rem/1 var(--font-stencil);
+  font: 900 1rem/1 var(--font-display);
   background: linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.04) 40%, transparent), var(--color-plate);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 
@@ -152,8 +151,7 @@
 .hold-room {
   left: calc(var(--side) + var(--box) + 0.75rem);
   bottom: min(var(--L) * var(--owed) + 0.5rem, var(--L) - 3.25rem);
-  font: 800 0.9375rem/1 var(--font-stencil);
-  text-transform: uppercase;
+  font: 900 0.9375rem/1 var(--font-display);
 
   b {
     display: block;
@@ -215,7 +213,7 @@
   b {
     bottom: 50%;
     margin-bottom: -0.125rem;
-    font: 900 clamp(1rem, min(44cqh, (100cqw - 2.25rem) / (var(--chars) * 0.48)), 3.25rem) / 0.9 var(--font-stencil);
+    font: 900 clamp(1rem, min(44cqh, (100cqw - 2.25rem) / (var(--chars) * 0.48)), 3.25rem) / 0.9 var(--font-display);
     text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
   }
   span {
